@@ -61,27 +61,22 @@ h1,h2,h3{text-wrap:pretty}
 .marca img{width:36px;height:auto}
 .selo{display:inline-block;font-family:var(--display);font-size:17px;letter-spacing:.04em;text-transform:uppercase;background:var(--peach);color:var(--ink);padding:7px 14px 6px;transform:rotate(-2deg)}
 
-/* ---------- 1ª dobra: vídeo de fundo na tela toda ---------- */
-.hero{position:relative;min-height:max(640px,100vh);min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 92px;overflow:hidden;background:var(--bg)}
-.hero-fundo{position:absolute;inset:0;z-index:0;background:#170606 url(fundo-poster.jpg) center/cover no-repeat}
-.hero-fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-fundo::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(0deg,var(--bg) 0%,rgba(23,6,6,0) 12%),
-  linear-gradient(180deg,rgba(23,6,6,.62) 0%,rgba(23,6,6,0) 20%),
-  linear-gradient(0deg,rgba(23,6,6,.94) 0%,rgba(23,6,6,.6) 30%,rgba(23,6,6,.1) 62%),
-  linear-gradient(90deg,rgba(23,6,6,.72) 0%,rgba(23,6,6,.28) 45%,rgba(23,6,6,0) 72%)}
-.hero-conteudo{position:relative;z-index:2}
-.hero-copy{max-width:760px}
+/* ---------- 1ª dobra: o vídeo inteiro + as informações ---------- */
+.hero{position:relative;min-height:max(640px,100vh);min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:center;padding:112px 0 84px;overflow:hidden;background:var(--bg)}
+.hero-fundo{position:absolute;inset:-48px;z-index:0;background:#170606 url(video-completo-capa.jpg) center/cover no-repeat;filter:blur(30px) saturate(1.1) brightness(.42)}
+.hero-fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,6,6,.4) 0%,rgba(23,6,6,.15) 45%,var(--bg) 100%)}
+.hero-conteudo{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.hero-copy{grid-column:1;grid-row:1}
 .kicker{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);margin:0 0 16px}
-.hero-title{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em;margin:0;color:var(--cream);font-size:clamp(72px,9.4vw,150px)}
+.hero-title{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em;margin:0;color:var(--cream);font-size:clamp(64px,7.6vw,124px)}
 .hero-title .linha{display:block}
 .ano{position:relative;display:inline-block;color:var(--cream)}
 .ano::before{content:attr(data-txt);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:2px var(--peach);transform:translate(7px,7px);z-index:-1;opacity:.85}
-.hero-sub{font-size:24px;line-height:1.3;color:var(--cream);margin:20px 0 18px;max-width:520px}
+.hero-sub{font-size:22px;line-height:1.3;color:var(--cream);margin:20px 0 18px;max-width:520px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 30px}
 .chips li{display:inline-flex;align-items:center;gap:9px;font-size:16px;color:var(--cream);background:rgba(23,6,6,.45);border:1px solid var(--line-2);border-radius:4px;padding:9px 16px}
 .chips svg{width:18px;height:18px;flex:none;stroke:var(--peach)}
-.acao{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acao{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--peach);color:var(--ink);font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;line-height:1;text-decoration:none;border:0;border-radius:4px;padding:21px 32px 20px;cursor:pointer;transition:transform .25s ease,background .25s ease}
 .btn:hover{transform:translateY(-2px);background:var(--cream)}
 .btn svg{width:20px;height:20px;transition:transform .25s ease}
@@ -90,25 +85,22 @@ h1,h2,h3{text-wrap:pretty}
 .btn-video{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:rgba(23,6,6,.35);color:var(--cream);border:1.5px solid rgba(246,231,212,.7);font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;line-height:1;border-radius:4px;padding:20px 28px 19px;cursor:pointer;transition:transform .25s ease,border-color .25s ease,color .25s ease}
 .btn-video:hover{transform:translateY(-2px);border-color:var(--peach);color:var(--peach)}
 .btn-video svg{width:16px;height:16px;fill:currentColor}
-.rolar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:rgba(246,231,212,.75);text-decoration:none}
-.rolar i{width:1px;height:34px;background:linear-gradient(var(--cream),transparent);transform-origin:top;animation:rolar 2.2s ease-in-out infinite}
+.rolar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:rgba(246,231,212,.75);text-decoration:none}
+.rolar i{width:1px;height:30px;background:linear-gradient(var(--cream),transparent);transform-origin:top;animation:rolar 2.2s ease-in-out infinite}
 @keyframes rolar{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
-/* celular: o vídeo inteiro, deitado, no topo */
-.video-celular{display:none;position:relative;z-index:2;width:100%;aspect-ratio:16/9;background:#000;margin:0 0 20px;box-shadow:0 24px 40px -22px rgba(0,0,0,.85)}
-.video-celular video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.som-video{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(23,6,6,.75);color:var(--cream);border:1px solid var(--line-2);border-radius:4px;padding:8px 11px;font-weight:700;font-size:13px;line-height:1;cursor:pointer}
+/* o vídeo: inteiro, sem corte */
+.video-principal{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
+.video-principal video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.ouvir{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 100%);color:var(--cream)}
+.ouvir-play{width:78px;height:78px;border-radius:4px;background:var(--peach);display:grid;place-items:center;box-shadow:0 16px 34px -12px rgba(0,0,0,.7);transition:transform .25s ease}
+.ouvir:hover .ouvir-play{transform:scale(1.06)}
+.ouvir-play svg{width:30px;height:30px;fill:var(--ink);margin-left:4px}
+.ouvir-txt{font-family:var(--display);font-size:20px;letter-spacing:.04em;text-transform:uppercase;background:rgba(23,6,6,.78);padding:9px 14px 8px;border-radius:4px}
+.som-video{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;background:rgba(23,6,6,.78);color:var(--cream);border:1px solid var(--line-2);border-radius:4px;padding:8px 11px;font-weight:700;font-size:13px;line-height:1;cursor:pointer}
 .som-video svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .som-video .on{display:none}
 .som-video.ligado .on{display:block}.som-video.ligado .off{display:none}
-.tocar-video{position:absolute;inset:0;margin:auto;z-index:2;width:64px;height:64px;border:0;border-radius:4px;background:var(--peach);display:grid;place-items:center;cursor:pointer}
-.tocar-video svg{width:26px;height:26px;fill:var(--ink);margin-left:3px}
-
-/* vídeo inteiro, com som */
-.modal-video{border:0;padding:0;background:transparent;width:min(1100px,92vw);max-width:none;overflow:visible}
-.modal-video::backdrop{background:rgba(10,8,8,.9)}
-.modal-video video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:4px}
-.modal-video .fechar{position:absolute;top:-52px;right:0;display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:var(--ink);border:0;border-radius:4px;padding:10px 16px 9px;font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 
 /* faixas inclinadas (igual às artes) */
 .faixas{position:relative;height:150px;z-index:3;pointer-events:none;overflow:hidden;background:var(--bg)}
@@ -280,6 +272,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 @media (max-width:1080px){
   .insc-grid{grid-template-columns:1fr;grid-template-areas:"cab" "cartao" "info";grid-template-rows:auto;row-gap:8px}
   .insc-info{margin-top:48px}
+  .hero-conteudo{grid-template-columns:1fr;gap:28px}
+  .video-principal,.hero-copy{grid-column:1;grid-row:auto}
 }
 
 /* ---------- celular ---------- */
@@ -291,21 +285,25 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .selo{font-size:14px;padding:6px 11px 5px}
   .marca img{width:30px}
   .hero{min-height:0;justify-content:flex-start;padding:68px 0 26px}
-  .hero-fundo{inset:-48px;background-image:url(video-celular-capa.jpg);filter:blur(26px) saturate(1.15) brightness(.5)}
-  .hero-fundo video{display:none}
+  .hero-fundo{background-image:url(video-celular-capa.jpg);filter:blur(26px) saturate(1.15) brightness(.5)}
   .hero-fundo::after{background:linear-gradient(180deg,rgba(23,6,6,.15) 0%,rgba(23,6,6,.55) 45%,var(--bg) 92%)}
-  .video-celular{display:block}
+  .hero-conteudo{grid-template-columns:1fr;gap:0}
+  .video-principal{grid-column:1;grid-row:auto;width:calc(100% + 40px);margin:0 -20px 20px;border-radius:0;box-shadow:0 24px 40px -22px rgba(0,0,0,.85)}
+  .hero-copy{grid-column:1;grid-row:auto}
+  .ouvir{flex-direction:row;gap:0}
+  .ouvir-play{width:46px;height:46px;border-radius:4px 0 0 4px;box-shadow:none}.ouvir-play svg{width:18px;height:18px;margin-left:3px}
+  .ouvir-txt{font-size:16px;height:46px;display:flex;align-items:center;padding:0 14px;border-radius:0 4px 4px 0;background:rgba(23,6,6,.85)}
   .kicker{font-size:12px;margin:0 0 8px}
   .hero-title{font-size:clamp(50px,15vw,74px)}
   .ano::before{transform:translate(5px,5px);-webkit-text-stroke:1.5px var(--peach)}
   .hero-sub{font-size:18px;margin:12px 0 14px;max-width:320px}
+  .hero-title{line-height:.92}
   .chips{gap:8px;margin-bottom:20px}
   .chips li{font-size:15px;padding:8px 13px}
   .acao{gap:10px}
   .acao .btn,.acao .btn-video{width:100%}
   .btn-video{font-size:20px}
   .rolar{display:none}
-  .modal-video .fechar{top:-48px}
   .faixas{height:120px}
   .faixa{font-size:18px;padding:9px 0}
   .faixa-a{top:16px;transform:rotate(-1deg)}.faixa-b{top:60px;transform:rotate(2deg)}
@@ -359,11 +357,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 @keyframes preload-nome{to{opacity:1;transform:none}}
 @keyframes preload-seguranca{to{visibility:hidden;opacity:0;pointer-events:none}}
 html.carregando body{overflow:hidden}
-html.carregando .hero-copy,html.carregando .video-celular{opacity:0;transform:translateY(34px)}
-.video-celular{transition:opacity .9s ease .1s,transform 1s cubic-bezier(.2,.7,.2,1) .1s}
-html.carregando .hero-fundo{transform:scale(1.06)}
+html.carregando .hero-copy,html.carregando .video-principal{opacity:0;transform:translateY(34px)}
+.video-principal{transition:opacity .9s ease .1s,transform 1s cubic-bezier(.2,.7,.2,1) .1s}
 .hero-copy{transition:opacity .9s ease .25s,transform 1s cubic-bezier(.2,.7,.2,1) .25s}
-.hero-fundo{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+
 @media (max-width:768px){.preload-svg{width:108px}.preload-nome{font-size:19px}}
 @media (prefers-reduced-motion:reduce){
   .anel-trilha{animation:none;stroke-dashoffset:0}
@@ -461,15 +458,13 @@ const EVENTO = {
 </header>
 
 <section class="hero">
-  <div class="hero-fundo" aria-hidden="true">
-    <video id="video-fundo" muted loop playsinline preload="auto"></video>
-  </div>
-  <div class="video-celular" id="caixa-video-celular">
-    <video id="video-celular" muted loop playsinline preload="metadata" poster="video-celular-capa.jpg"></video>
-    <button type="button" class="tocar-video" id="tocar-video" aria-label="Tocar o vídeo" hidden><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
-    <button type="button" class="som-video" id="som-video"><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
-  </div>
+  <div class="hero-fundo" aria-hidden="true"></div>
   <div class="container hero-conteudo">
+    <div class="video-principal reveal in" id="caixa-video">
+      <video id="video-principal" muted loop playsinline preload="metadata"></video>
+      <button type="button" class="ouvir" id="ouvir" hidden><span class="ouvir-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="ouvir-txt">Toque para ouvir</span></button>
+      <button type="button" class="som-video" id="som-video"><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
+    </div>
     <div class="hero-copy reveal in">
       <p class="kicker">UMADEJE apresenta</p>
       <h1 class="hero-title"><span class="linha">ACAMP <span class="ano" data-txt="2027">2027</span></span></h1>
@@ -481,7 +476,7 @@ const EVENTO = {
       <div class="acao">
         <a class="btn" href="#inscricao">Fazer minha inscrição
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button type="button" class="btn-video" id="abrir-video"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Assistir o vídeo</span></button>
+        <button type="button" class="btn-video" id="abrir-video"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Assistir em tela cheia</span></button>
       </div>
     </div>
   </div>
@@ -493,10 +488,6 @@ const EVENTO = {
   <div class="faixa faixa-b"><div class="trilho" data-faixa></div></div>
 </div>
 
-<dialog class="modal-video" id="modal-video" aria-label="Vídeo do ACAMP UMADEJE 2027">
-  <button type="button" class="fechar" id="fechar-video">Fechar ✕</button>
-  <video id="video-completo" controls playsinline preload="none" poster="fundo-poster.jpg" src="video-completo.mp4"></video>
-</dialog>
 
 <section class="inscricao" id="inscricao">
   <div class="container insc-grid">
@@ -795,95 +786,63 @@ const EVENTO = {
   // chip de saída: só aparece se a saída estiver definida
   document.querySelectorAll('[data-curto]').forEach(function(el){ if (!EVENTO.saida) el.closest('li').remove(); });
 
-  /* vídeos da 1ª dobra
-     celular: o vídeo inteiro, deitado, tocando sem som (ele tem legenda) + botão de som
-     computador: trecho de fundo na tela toda + botão que abre o vídeo inteiro com som */
+  /* vídeo da 1ª dobra: o vídeo inteiro, no celular e no computador.
+     Começa sozinho sem som (o navegador só libera som depois de um toque);
+     o botão "Toque para ouvir" recomeça do início com som. */
   (function(){
     if (doc.classList.contains('print')) return;
     var celular = window.matchMedia && matchMedia('(max-width: 768px)').matches;
     var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var economia = !!(navigator.connection && navigator.connection.saveData);
-    var tocar = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); return p; };
+    var vc = document.getElementById('video-principal');
+    var som = document.getElementById('som-video');
+    var ouvir = document.getElementById('ouvir');
     var botao = document.getElementById('abrir-video');
+    var marcar = function(){
+      ouvir.hidden = !vc.muted && !vc.paused;
+      som.classList.toggle('ligado', !vc.muted);
+      som.querySelector('span').textContent = vc.muted ? 'Ativar som' : 'Som ligado';
+    };
+    var tocar = function(){ var p = vc.play(); if (p && p.catch) p.catch(function(){ marcar(); }); return p; };
+    ouvir.querySelector('.ouvir-txt').textContent = celular ? 'Toque para ouvir' : 'Clique para ouvir';
+    vc.poster = celular ? 'video-celular-capa.jpg' : 'video-completo-capa.jpg';
+    vc.src = celular ? 'video-celular-completo.mp4' : 'video-completo.mp4';
+    window.__videoFundo = vc; // a abertura espera o vídeo ficar pronto
 
-    if (celular) {
-      var vc = document.getElementById('video-celular');
-      var som = document.getElementById('som-video');
-      var play = document.getElementById('tocar-video');
-      vc.src = 'video-celular-completo.mp4';
-      window.__videoFundo = vc; // a abertura espera ele ficar pronto
-      botao.querySelector('span').textContent = 'Assistir em tela cheia';
-      var marcarSom = function(){
-        som.classList.toggle('ligado', !vc.muted);
-        som.querySelector('span').textContent = vc.muted ? 'Ativar som' : 'Som ligado';
-      };
-      // com som, o vídeo toca uma vez inteiro; depois volta a rodar sem som
-      var ligarSom = function(doComeco){
-        vc.muted = false; vc.loop = false;
-        if (doComeco) vc.currentTime = 0;
-        tocar(vc); marcarSom();
-      };
-      var desligarSom = function(){ vc.muted = true; vc.loop = true; marcarSom(); if (vc.paused) tocar(vc); };
-      vc.addEventListener('ended', function(){ desligarSom(); });
-      window.__entrarComSom = function(){ ligarSom(true); };
-      som.addEventListener('click', function(){ if (vc.muted) ligarSom(false); else desligarSom(); });
-      play.addEventListener('click', function(){ play.hidden = true; ligarSom(false); });
-      vc.addEventListener('play', function(){ play.hidden = true; });
-      // quando a pessoa desce pra ficha, o som desliga sozinho
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function(es){
-          es.forEach(function(e){ if (e.intersectionRatio < 0.25 && !vc.muted && !document.fullscreenElement && !vc.webkitDisplayingFullscreen) desligarSom(); });
-        }, { threshold: [0, 0.25] }).observe(document.getElementById('caixa-video-celular'));
-      }
-      // tela cheia com som: no celular deitado o vídeo ocupa a tela toda
-      botao.addEventListener('click', function(){
-        ligarSom(true);
-        if (vc.requestFullscreen) {
-          vc.requestFullscreen().then(function(){
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){});
-          }).catch(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
-        } else if (vc.webkitEnterFullscreen) {
-          vc.webkitEnterFullscreen(); // iPhone
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      });
-      document.addEventListener('fullscreenchange', function(){
-        if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
-      });
-      // com a abertura na tela, o vídeo só começa no toque de "Toque para entrar" (já com som)
-      if (document.getElementById('preload')) { vc.preload = 'auto'; vc.load(); return; }
-      // sem abertura: começa sem som (regra do navegador) e o botão "Ativar som" liga
-      if (reduzido || economia) { vc.preload = 'none'; play.hidden = false; return; }
-      vc.muted = true;
-      var p = vc.play();
-      if (p && p.catch) p.catch(function(){ play.hidden = false; }); // celular em modo economia: mostra o play
-      return;
+    // com som, toca uma vez inteiro; depois volta a rodar sem som
+    var ligarSom = function(doComeco){ vc.muted = false; vc.loop = false; if (doComeco) vc.currentTime = 0; tocar(); marcar(); };
+    var desligarSom = function(){ vc.muted = true; vc.loop = true; if (vc.paused) tocar(); marcar(); };
+    vc.addEventListener('ended', desligarSom);
+    ['play', 'pause', 'volumechange'].forEach(function(ev){ vc.addEventListener(ev, marcar); });
+    ouvir.addEventListener('click', function(){ ligarSom(true); });
+    som.addEventListener('click', function(){ if (vc.muted) ligarSom(false); else desligarSom(); });
+
+    // quando a pessoa desce pra ficha, o som desliga sozinho
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.intersectionRatio < 0.25 && !vc.muted && !document.fullscreenElement && !vc.webkitDisplayingFullscreen) desligarSom(); });
+      }, { threshold: [0, 0.25] }).observe(document.getElementById('caixa-video'));
     }
 
-    // computador
-    var v = document.getElementById('video-fundo');
-    if (!reduzido && !economia) {
-      v.poster = 'fundo-poster.jpg';
-      v.src = 'fundo-desktop.mp4';
-      v.muted = true;
-      tocar(v);
-      window.__videoFundo = v;
-    }
-    var modal = document.getElementById('modal-video');
-    var completo = document.getElementById('video-completo');
+    // tela cheia com som
     botao.addEventListener('click', function(){
-      if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
-      if (window.__videoFundo) window.__videoFundo.pause();
-      tocar(completo);
+      ligarSom(true);
+      if (vc.requestFullscreen) {
+        vc.requestFullscreen().then(function(){
+          if (celular && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){});
+        }).catch(function(){});
+      } else if (vc.webkitEnterFullscreen) {
+        vc.webkitEnterFullscreen(); // iPhone
+      }
     });
-    function fechar(){ if (modal.close) modal.close(); else modal.removeAttribute('open'); }
-    document.getElementById('fechar-video').addEventListener('click', fechar);
-    modal.addEventListener('click', function(e){ if (e.target === modal) fechar(); });
-    modal.addEventListener('close', function(){
-      completo.pause();
-      if (window.__videoFundo) tocar(window.__videoFundo);
+    document.addEventListener('fullscreenchange', function(){
+      if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
     });
+
+    if (reduzido || economia) { vc.preload = 'none'; marcar(); return; } // mostra o play, sem baixar antes
+    vc.muted = true;
+    tocar();
+    marcar();
   })();
 
   /* faixas */
