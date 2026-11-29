@@ -446,7 +446,7 @@ const EVENTO = {
   sinal: '',           // ex.: 'R$ 80,00'
   prazoRestante: '',   // ex.: '10/01/2027'
   whatsappEquipe: '',  // número da equipe com DDI e DDD, só números. ex.: '5586999999999'
-  enderecoPlanilha: '' // endereço do "App da Web" do Google (liga a página à planilha)
+  enderecoPlanilha: 'https://script.google.com/macros/s/AKfycbzD_4m2iBenA1nNhPb3p_Vf2Oerah05s0sxSINghSCjfgcgH4REfvi8BAbkCEErXj0x/exec' // liga a página à planilha
 };
 </script>
 
@@ -500,8 +500,8 @@ const EVENTO = {
     <aside class="insc-info">
       <ol class="passos">
         <li class="reveal"><b data-txt="01">01</b><div><h3>Preencha a ficha</h3><p>Seus dados, sua saúde e um contato de emergência.</p></div></li>
-        <li class="reveal"><b data-txt="02">02</b><div><h3>Pague o sinal</h3><p>A vaga só fica garantida com o sinal<span data-se="sinal" data-modelo=" de {v}"></span>. A equipe chama você no WhatsApp pra combinar.</p></div></li>
-        <li class="reveal"><b data-txt="03">03</b><div><h3>Quite o restante</h3><p>Pode ser à vista ou parcelado, no Pix ou no cartão<span data-se="prazoRestante" data-modelo=", até {v}"></span>.</p></div></li>
+        <li class="reveal"><b data-txt="02">02</b><div><h3>Espere o valor sair</h3><p>Ninguém paga agora. Quando o valor for lançado, a equipe chama você no WhatsApp.</p></div></li>
+        <li class="reveal"><b data-txt="03">03</b><div><h3>Pague até o acamp</h3><p>Do jeito que preferir, até o dia do acamp. A vaga só fica garantida com o valor completo pago.</p></div></li>
       </ol>
       <dl class="ficha reveal" id="ficha">
         <div data-linha="data"><dt>Data</dt><dd data-campo="data"></dd></div>
@@ -545,6 +545,7 @@ const EVENTO = {
               </div>
               <div class="campo metade">
                 <label for="whatsapp">Seu WhatsApp</label>
+                <span class="dica">É por ele que a equipe vai falar com você.</span>
                 <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="(86) 99999-9999" data-fone required>
                 <p class="erro" aria-live="polite"></p>
               </div>
@@ -653,7 +654,7 @@ const EVENTO = {
           <!-- ETAPA 4 -->
           <fieldset class="etapa" data-etapa="4">
             <legend>Pagamento e confirmação</legend>
-            <p class="intro">Depois da inscrição, a equipe chama você no WhatsApp pra finalizar o pagamento.</p>
+            <p class="intro">Ninguém paga agora. Quando o valor for lançado, a equipe chama você no WhatsApp e você paga como preferir, até o dia do acamp.</p>
             <div class="campos">
               <div class="campo" data-grupo="pagamento">
                 <span class="rotulo">Como você prefere pagar?</span>
@@ -668,7 +669,7 @@ const EVENTO = {
                 <div class="aviso">
                   <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>
                   <ul>
-                    <li>O sinal não é devolvido em nenhuma hipótese: ele é a reserva da sua vaga.</li>
+                    <li>A vaga só fica garantida depois que o valor completo for pago.</li>
                     <li>Falta sem justificativa no dia da saída ou da volta não tem estorno.</li>
                   </ul>
                 </div>
@@ -716,11 +717,10 @@ const EVENTO = {
         <div class="sucesso" id="sucesso" hidden>
           <div class="selo-ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h2>Inscrição recebida!</h2>
-          <p id="sucesso-texto">Tudo certo. Guarde o seu código.</p>
-          <div class="codigo"><small>Seu código</small><b id="codigo">UMJ-0000</b></div>
+          <p id="sucesso-texto">Você já está na lista do acamp.</p>
           <ol class="proximo">
-            <li><b>01</b><span>A equipe chama você no WhatsApp <span id="sucesso-fone"></span>.</span></li>
-            <li><b>02</b><span>Você paga o sinal<span data-se="sinal" data-modelo=" de {v}"></span> e a vaga fica garantida.</span></li>
+            <li><b>01</b><span>Quando o valor for lançado, a equipe chama você no WhatsApp <span id="sucesso-fone"></span>.</span></li>
+            <li><b>02</b><span>Você paga como preferir, até o dia do acamp. A vaga fica garantida com o valor completo pago.</span></li>
           </ol>
           <button type="button" class="btn-sec" id="outra">Inscrever outra pessoa</button>
         </div>
@@ -1166,9 +1166,8 @@ const EVENTO = {
   function mostrarSucesso(d){
     document.getElementById('area-form').hidden = true;
     document.getElementById('sucesso').hidden = false;
-    document.getElementById('codigo').textContent = d.codigo || 'UMJ';
     var primeiro = (d.nome || '').split(' ')[0];
-    document.getElementById('sucesso-texto').textContent = (primeiro ? primeiro + ', sua' : 'Sua') + ' ficha chegou para a equipe. Guarde o seu código.';
+    document.getElementById('sucesso-texto').textContent = (primeiro ? primeiro + ', você' : 'Você') + ' já está na lista do acamp.';
     document.getElementById('sucesso-fone').textContent = d.whatsapp || '';
     var topo = cartao.getBoundingClientRect().top + window.pageYOffset - 16;
     window.scrollTo({ top: topo, behavior: 'smooth' });
