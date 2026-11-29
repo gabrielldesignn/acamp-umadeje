@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Inscrição · ACAMP UMADEJE 2027</title>
+<meta name="description" content="Faça sua inscrição no ACAMP UMADEJE 2027. De 5 a 9 de fevereiro de 2027.">
+<meta property="og:title" content="Inscrições abertas · ACAMP UMADEJE 2027">
+<meta property="og:description" content="5 a 9 de fevereiro de 2027. A experiência que vai marcar sua vida. Faça sua inscrição.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrielldesignn.github.io/acamp-umadeje/">
+<meta property="og:image" content="https://gabrielldesignn.github.io/acamp-umadeje/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="chama.png">
+<meta name="theme-color" content="#170606">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CORES E FONTES (tiradas das artes da UMADEJE no Figma)
+   ========================================================= */
+:root{
+  --bg:#170606;
+  --bg-2:#1f0909;
+  --surface:#290e0e;
+  --surface-2:#331313;
+  --line:rgba(255,221,180,.13);
+  --line-2:rgba(255,221,180,.24);
+  --cream:#f6e7d4;
+  --peach:#ffddb4;
+  --vermelho:#6e1414;
+  --wine:#420f0f;
+  --ink:#260909;
+  --muted:#b9ada1;
+  --erro:#ff9b8f;
+  --ok:#b9e3a8;
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,sans-serif;
+  --radius:8px;
+  --container:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 32px}
+h1,h2,h3{text-wrap:pretty}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- topo ---------- */
+.topo{position:absolute;top:0;left:0;right:0;z-index:5}
+.topo .container{display:flex;align-items:center;justify-content:space-between;height:84px}
+.marca{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;letter-spacing:.14em;color:var(--peach);text-decoration:none}
+.marca img{width:36px;height:auto}
+.selo{display:inline-block;font-family:var(--display);font-size:17px;letter-spacing:.04em;text-transform:uppercase;background:var(--peach);color:var(--ink);padding:7px 14px 6px;transform:rotate(-2deg)}
+
+/* ---------- 1ª dobra: vídeo de fundo na tela toda ---------- */
+.hero{position:relative;min-height:max(640px,100vh);min-height:max(640px,100svh);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 92px;overflow:hidden;background:var(--bg)}
+.hero-fundo{position:absolute;inset:0;z-index:0;background:#170606 url(fundo-poster.jpg) center/cover no-repeat}
+.hero-fundo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-fundo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(0deg,var(--bg) 0%,rgba(23,6,6,0) 12%),
+  linear-gradient(180deg,rgba(23,6,6,.62) 0%,rgba(23,6,6,0) 20%),
+  linear-gradient(0deg,rgba(23,6,6,.94) 0%,rgba(23,6,6,.6) 30%,rgba(23,6,6,.1) 62%),
+  linear-gradient(90deg,rgba(23,6,6,.72) 0%,rgba(23,6,6,.28) 45%,rgba(23,6,6,0) 72%)}
+.hero-conteudo{position:relative;z-index:2}
+.hero-copy{max-width:760px}
+.kicker{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);margin:0 0 16px}
+.hero-title{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em;margin:0;color:var(--cream);font-size:clamp(72px,9.4vw,150px)}
+.hero-title .linha{display:block}
+.ano{position:relative;display:inline-block;color:var(--cream)}
+.ano::before{content:attr(data-txt);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:2px var(--peach);transform:translate(7px,7px);z-index:-1;opacity:.85}
+.hero-sub{font-size:24px;line-height:1.3;color:var(--cream);margin:20px 0 18px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 30px}
+.chips li{display:inline-flex;align-items:center;gap:9px;font-size:16px;color:var(--cream);background:rgba(23,6,6,.45);border:1px solid var(--line-2);border-radius:4px;padding:9px 16px}
+.chips svg{width:18px;height:18px;flex:none;stroke:var(--peach)}
+.acao{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--peach);color:var(--ink);font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;line-height:1;text-decoration:none;border:0;border-radius:4px;padding:21px 32px 20px;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.btn:hover{transform:translateY(-2px);background:var(--cream)}
+.btn svg{width:20px;height:20px;transition:transform .25s ease}
+.btn:hover svg{transform:translateX(3px)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.btn-video{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:rgba(23,6,6,.35);color:var(--cream);border:1.5px solid rgba(246,231,212,.7);font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;line-height:1;border-radius:4px;padding:20px 28px 19px;cursor:pointer;transition:transform .25s ease,border-color .25s ease,color .25s ease}
+.btn-video:hover{transform:translateY(-2px);border-color:var(--peach);color:var(--peach)}
+.btn-video svg{width:16px;height:16px;fill:currentColor}
+.rolar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;color:rgba(246,231,212,.75);text-decoration:none}
+.rolar i{width:1px;height:34px;background:linear-gradient(var(--cream),transparent);transform-origin:top;animation:rolar 2.2s ease-in-out infinite}
+@keyframes rolar{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* celular: o vídeo inteiro, deitado, no topo */
+.video-celular{display:none;position:relative;z-index:2;width:100%;aspect-ratio:16/9;background:#000;margin:0 0 20px;box-shadow:0 24px 40px -22px rgba(0,0,0,.85)}
+.video-celular video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.som-video{position:absolute;right:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;background:rgba(23,6,6,.75);color:var(--cream);border:1px solid var(--line-2);border-radius:4px;padding:8px 11px;font-weight:700;font-size:13px;line-height:1;cursor:pointer}
+.som-video svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.som-video .on{display:none}
+.som-video.ligado .on{display:block}.som-video.ligado .off{display:none}
+.tocar-video{position:absolute;inset:0;margin:auto;z-index:2;width:64px;height:64px;border:0;border-radius:4px;background:var(--peach);display:grid;place-items:center;cursor:pointer}
+.tocar-video svg{width:26px;height:26px;fill:var(--ink);margin-left:3px}
+
+/* vídeo inteiro, com som */
+.modal-video{border:0;padding:0;background:transparent;width:min(1100px,92vw);max-width:none;overflow:visible}
+.modal-video::backdrop{background:rgba(10,8,8,.9)}
+.modal-video video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:4px}
+.modal-video .fechar{position:absolute;top:-52px;right:0;display:inline-flex;align-items:center;gap:8px;background:var(--peach);color:var(--ink);border:0;border-radius:4px;padding:10px 16px 9px;font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+
+/* faixas inclinadas (igual às artes) */
+.faixas{position:relative;height:150px;z-index:3;pointer-events:none;overflow:hidden;background:var(--bg)}
+.faixa{position:absolute;left:-4%;width:108%;overflow:hidden;white-space:nowrap;padding:11px 0;font-family:var(--display);font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+.faixa-a{background:var(--wine);color:var(--peach);top:18px;transform:rotate(-2deg)}
+.faixa-b{background:var(--peach);color:var(--ink);top:72px;transform:rotate(-1deg);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.trilho{display:inline-flex;animation:corre 60s linear infinite}
+.faixa-a .trilho{animation-direction:reverse;animation-duration:70s}
+.trilho span{padding-right:.4em}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ---------- inscrição ---------- */
+.inscricao{position:relative;padding:72px 0 120px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%)}
+.insc-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"cab cartao" "info cartao";grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
+.insc-cab{grid-area:cab}.insc-info{grid-area:info}.cartao{grid-area:cartao}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);margin-bottom:16px}
+.titulo-secao{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,4.4vw,60px);line-height:.95;margin:0 0 36px;color:var(--cream)}
+.passos{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:4px}
+.passos li{position:relative;z-index:0;display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.passos li:last-child{border-bottom:1px solid var(--line)}
+.passos b{position:relative;font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;color:var(--cream)}
+.passos b::before{content:attr(data-txt);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1.5px var(--peach);transform:translate(5px,5px);z-index:-1}
+.passos h3{font-size:20px;line-height:1.25;margin:6px 0 4px;color:var(--cream)}
+.passos p{margin:0;font-size:17px;color:var(--muted)}
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:0}
+.ficha div{background:var(--bg-2);padding:16px 18px}
+.ficha dt{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ficha dd{margin:0;font-size:18px;color:var(--cream);line-height:1.3}
+.confirmar{color:var(--muted);font-style:italic}
+.ficha-breve{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:16px;color:var(--cream);border:1px solid var(--line-2);border-radius:4px;padding:12px 16px}
+.ficha-breve svg{width:18px;height:18px;stroke:var(--peach);flex:none}
+
+/* ---------- cartão do formulário ---------- */
+.cartao{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--peach);border-radius:10px;padding:40px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.cab-form{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.cab-form h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0}
+.contagem{font-size:15px;color:var(--muted);white-space:nowrap}
+.barra{height:4px;background:rgba(255,221,180,.1);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.barra i{display:block;height:100%;width:25%;background:var(--peach);border-radius:9px;transition:width .45s ease}
+.nomes-etapas{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 30px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(185,173,161,.55)}
+.nomes-etapas li{flex:1}
+.nomes-etapas li.ativa{color:var(--peach)}
+.nomes-etapas li.feita{color:var(--muted)}
+.nomes-etapas li[hidden]{display:none}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.etapa{display:none}
+.etapa.ativa{display:block;animation:entra .4s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.etapa legend{font-size:22px;font-weight:700;color:var(--cream);margin-bottom:6px;padding:0}
+.etapa .intro{font-size:16px;color:var(--muted);margin:0 0 26px}
+
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.campo{display:flex;flex-direction:column;gap:8px;grid-column:1/-1}
+.campo.metade{grid-column:span 1}
+.campo label,.rotulo{font-size:16px;font-weight:700;color:var(--cream)}
+.dica{font-size:14px;color:var(--muted);margin-top:-4px}
+.campo input[type=text],.campo input[type=tel],.campo input[type=number],.campo textarea{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:6px;padding:15px 16px;font-size:17px;color:var(--cream);outline:0;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;-webkit-appearance:none;appearance:none}
+.campo input::placeholder,.campo textarea::placeholder{color:rgba(185,173,161,.55)}
+.campo input:focus,.campo textarea:focus{border-color:var(--peach);box-shadow:0 0 0 4px rgba(255,221,180,.14);background:#260c0c}
+.campo input[type=number]::-webkit-inner-spin-button,.campo input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.campo input[type=number]{-moz-appearance:textfield}
+.campo.invalido input,.campo.invalido textarea{border-color:var(--erro)}
+.erro{font-size:14px;color:var(--erro);margin:0;min-height:0}
+.erro:empty{display:none}
+
+/* Sim / Não */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg-2);font-weight:700;font-size:17px;color:var(--muted);transition:all .2s ease}
+.seg label:hover span{border-color:rgba(255,221,180,.45);color:var(--cream)}
+.seg input:checked+span{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.seg input:focus-visible+span{box-shadow:0 0 0 4px rgba(255,221,180,.2)}
+.qual{margin-top:4px}
+.qual[hidden]{display:none}
+
+/* pagamento */
+.opcoes-pag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pag{position:relative;cursor:pointer}
+.pag input{position:absolute;opacity:0;pointer-events:none}
+.pag-box{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 16px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg-2);font-weight:700;font-size:17px;color:var(--cream);transition:all .2s ease;height:100%}
+.pag-box svg{width:26px;height:26px;stroke:var(--peach);transition:stroke .2s ease}
+.pag:hover .pag-box{border-color:rgba(255,221,180,.45)}
+.pag input:checked+.pag-box{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.pag input:checked+.pag-box svg{stroke:var(--ink)}
+.pag input:focus-visible+.pag-box{box-shadow:0 0 0 4px rgba(255,221,180,.2)}
+
+/* avisos e termo */
+.aviso{display:flex;gap:14px;background:rgba(66,15,15,.55);border:1px solid rgba(255,155,143,.18);border-radius:6px;padding:18px 18px;font-size:16px;color:var(--cream)}
+.aviso svg{width:22px;height:22px;flex:none;stroke:var(--peach);margin-top:2px}
+.aviso ul{margin:0;padding-left:18px}
+.aviso li+li{margin-top:6px}
+.aviso p{margin:0}
+.termo{max-height:190px;overflow:auto;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:15px;color:var(--muted);line-height:1.6}
+.termo strong{display:block;color:var(--cream);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.termo p{margin:0 0 10px}
+.check{display:flex;align-items:flex-start;gap:14px;cursor:pointer;font-size:17px;font-weight:700;color:var(--cream);padding:4px 0}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.check .caixa{flex:none;width:26px;height:26px;border:1.5px solid var(--line-2);border-radius:4px;background:var(--bg-2);display:grid;place-items:center;transition:all .2s ease}
+.check .caixa svg{width:16px;height:16px;stroke:var(--ink);opacity:0;transform:scale(.6);transition:all .2s ease}
+.check input:checked+.caixa{background:var(--peach);border-color:var(--peach)}
+.check input:checked+.caixa svg{opacity:1;transform:none}
+.check input:focus-visible+.caixa{box-shadow:0 0 0 4px rgba(255,221,180,.2)}
+.campo.invalido .caixa{border-color:var(--erro)}
+
+/* resumo */
+.resumo{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.resumo summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-weight:700;font-size:16px;color:var(--cream);background:var(--bg-2)}
+.resumo summary::-webkit-details-marker{display:none}
+.resumo summary::after{content:"+";font-size:22px;color:var(--peach);line-height:1}
+.resumo[open] summary::after{content:"–"}
+.resumo dl{margin:0;padding:6px 18px 14px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+.resumo dt{color:var(--muted)}
+.resumo dd{margin:0;color:var(--cream);word-break:break-word}
+
+.botoes{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:32px}
+.btn-voltar{background:none;border:0;color:var(--muted);font-weight:700;font-size:17px;cursor:pointer;padding:14px 4px;display:inline-flex;align-items:center;gap:8px;transition:color .2s ease}
+.btn-voltar:hover{color:var(--cream)}
+.btn-voltar svg{width:18px;height:18px}
+.botoes .btn{margin-left:auto}
+.privacidade{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);margin:18px 0 0}
+.privacidade svg{width:18px;height:18px;flex:none;stroke:var(--muted)}
+.armadilha{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.spinner{width:20px;height:20px;border:2.5px solid rgba(38,9,9,.25);border-top-color:var(--ink);border-radius:50%;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* falha e sucesso */
+.falha{margin-top:22px;border:1px solid rgba(255,155,143,.35);background:rgba(66,15,15,.6);border-radius:6px;padding:18px}
+.falha[hidden]{display:none}
+.falha p{margin:0 0 12px;font-size:16px}
+.falha .linha-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:transparent;color:var(--cream);border-radius:4px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:all .2s ease}
+.btn-sec:hover{border-color:var(--peach);color:var(--peach)}
+.sucesso{text-align:left}
+.sucesso[hidden]{display:none}
+.selo-ok{width:72px;height:72px;border-radius:50%;background:var(--peach);display:grid;place-items:center;margin-bottom:24px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.selo-ok svg{width:36px;height:36px;stroke:var(--ink)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sucesso h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:44px;line-height:.95;margin:0 0 14px}
+.sucesso p{color:var(--muted);font-size:18px;margin:0 0 22px;max-width:480px}
+.codigo{display:inline-flex;flex-direction:column;gap:2px;border:1px dashed var(--line-2);border-radius:6px;padding:14px 20px;margin-bottom:26px}
+.codigo small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.codigo b{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.06em;color:var(--peach)}
+.proximo{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.proximo li{display:flex;gap:12px;font-size:17px;color:var(--cream)}
+.proximo li b{font-family:var(--display);font-weight:400;color:var(--peach);font-size:20px;line-height:1.2}
+
+/* rodapé */
+.rodape{border-top:1px solid var(--line);padding:40px 0 48px;background:var(--bg-2)}
+.rodape .container{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.rodape p{margin:0;font-size:15px;color:var(--muted)}
+.rodape .marca{font-size:20px}
+
+/* animação ao rolar */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.print .reveal{opacity:1;transform:none;transition:none}
+.print .trilho{animation:none}
+.print .hero{min-height:900px}
+@media (max-width:768px){.print .hero{min-height:812px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .trilho,.etapa.ativa,.selo-ok{animation:none}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1080px){
+  .insc-grid{grid-template-columns:1fr;grid-template-areas:"cab" "cartao" "info";grid-template-rows:auto;row-gap:8px}
+  .insc-info{margin-top:48px}
+}
+
+/* ---------- celular ---------- */
+@media (max-width:768px){
+  body{font-size:17px}
+  .container{padding:0 20px}
+  .topo .container{height:68px}
+  .marca{font-size:19px}
+  .selo{font-size:14px;padding:6px 11px 5px}
+  .marca img{width:30px}
+  .hero{min-height:0;justify-content:flex-start;padding:68px 0 26px}
+  .hero-fundo{inset:-48px;background-image:url(video-celular-capa.jpg);filter:blur(26px) saturate(1.15) brightness(.5)}
+  .hero-fundo video{display:none}
+  .hero-fundo::after{background:linear-gradient(180deg,rgba(23,6,6,.15) 0%,rgba(23,6,6,.55) 45%,var(--bg) 92%)}
+  .video-celular{display:block}
+  .kicker{font-size:12px;margin:0 0 8px}
+  .hero-title{font-size:clamp(50px,15vw,74px)}
+  .ano::before{transform:translate(5px,5px);-webkit-text-stroke:1.5px var(--peach)}
+  .hero-sub{font-size:18px;margin:12px 0 14px;max-width:320px}
+  .chips{gap:8px;margin-bottom:20px}
+  .chips li{font-size:15px;padding:8px 13px}
+  .acao{gap:10px}
+  .acao .btn,.acao .btn-video{width:100%}
+  .btn-video{font-size:20px}
+  .rolar{display:none}
+  .modal-video .fechar{top:-48px}
+  .faixas{height:120px}
+  .faixa{font-size:18px;padding:9px 0}
+  .faixa-a{top:16px;transform:rotate(-1deg)}.faixa-b{top:60px;transform:rotate(2deg)}
+  .inscricao{padding:40px 0 80px}
+  .titulo-secao{font-size:40px;margin-bottom:22px}
+  .btn{font-size:21px}
+  .passos li{grid-template-columns:62px 1fr;gap:12px;padding:18px 0}
+  .passos b{font-size:46px}
+  .passos b::before{transform:translate(4px,4px)}
+  .passos h3{font-size:18px}
+  .passos p{font-size:16px}
+  .ficha dd{font-size:16px}
+  .ficha div{padding:14px}
+  .cartao{padding:26px 18px;margin:0 -6px}
+  .cab-form h2{font-size:26px}
+  .nomes-etapas{font-size:11px;gap:6px;margin-bottom:24px}
+  .etapa legend{font-size:20px}
+  .campos{grid-template-columns:1fr;gap:18px}
+  .campo.metade{grid-column:1/-1}
+  .opcoes-pag{grid-template-columns:1fr;gap:8px}
+  .pag-box{flex-direction:row;align-items:center;padding:16px}
+  .botoes{flex-direction:column-reverse;align-items:stretch;gap:6px}
+  .botoes .btn{width:100%;margin-left:0}
+  .btn-voltar{justify-content:center}
+  .sucesso h2{font-size:38px}
+  .resumo dl{grid-template-columns:1fr;gap:2px}
+  .resumo dd{margin-bottom:8px}
+}
+
+/* =========================================================
+   ABERTURA (pré-load): o círculo do logo se desenha a partir
+   da ponta de baixo, o fogo sobe e a página aparece.
+   ========================================================= */
+.preload{position:fixed;inset:0;z-index:100;background:var(--vermelho);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--peach);
+  animation:preload-seguranca .01s linear 9s forwards;transition:transform .85s cubic-bezier(.76,0,.24,1)}
+.preload-svg{width:132px;height:auto;display:block;overflow:visible}
+.anel-trilha{stroke-dasharray:100;stroke-dashoffset:100;animation:anel 1.2s cubic-bezier(.65,0,.35,1) .3s forwards}
+.fogo-sobe{transform:translateY(215px);animation:fogo-sobe 1.05s cubic-bezier(.25,.7,.3,1) 1.3s forwards}
+.fogo{transform:translateY(7px);animation:fogo-ergue 1s cubic-bezier(.25,.7,.3,1) 1.35s forwards}
+.preload-nome{font-family:var(--display);font-size:22px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--peach);opacity:0;transform:translateY(10px);animation:preload-nome .6s ease 2.05s forwards}
+.preload-marca{transition:transform .6s cubic-bezier(.76,0,.24,1),opacity .5s ease}
+.preload-entrar{margin-top:14px;display:inline-flex;align-items:center;gap:12px;background:var(--peach);color:var(--ink);border:0;border-radius:4px;padding:17px 26px 16px;font-family:var(--display);font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1;cursor:pointer;animation:preload-nome .5s ease forwards,entrar-pulsa 2.4s ease-in-out .6s infinite}
+.preload-entrar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes entrar-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.preload.saindo .preload-entrar{opacity:0;transition:opacity .3s ease}
+.preload.saindo{transform:translateY(-100%)}
+.preload.saindo .preload-marca,.preload.saindo .preload-nome{transform:translateY(-40px);opacity:0;transition:transform .6s cubic-bezier(.76,0,.24,1),opacity .4s ease}
+@keyframes anel{to{stroke-dashoffset:0}}
+@keyframes fogo-sobe{to{transform:translateY(0)}}
+@keyframes fogo-ergue{to{transform:translateY(0)}}
+@keyframes preload-nome{to{opacity:1;transform:none}}
+@keyframes preload-seguranca{to{visibility:hidden;opacity:0;pointer-events:none}}
+html.carregando body{overflow:hidden}
+html.carregando .hero-copy,html.carregando .video-celular{opacity:0;transform:translateY(34px)}
+.video-celular{transition:opacity .9s ease .1s,transform 1s cubic-bezier(.2,.7,.2,1) .1s}
+html.carregando .hero-fundo{transform:scale(1.06)}
+.hero-copy{transition:opacity .9s ease .25s,transform 1s cubic-bezier(.2,.7,.2,1) .25s}
+.hero-fundo{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:768px){.preload-svg{width:108px}.preload-nome{font-size:19px}}
+@media (prefers-reduced-motion:reduce){
+  .anel-trilha{animation:none;stroke-dashoffset:0}
+  .fogo-sobe,.fogo{animation:none;transform:none}
+  .preload-nome{animation:none;opacity:1;transform:none}
+  .preload,.preload.saindo{transition:opacity .4s ease}
+  .preload.saindo{transform:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="preload" id="preload" aria-hidden="true">
+  <div class="preload-marca">
+    <svg class="preload-svg" viewBox="112 104 152 164" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <mask id="m-anel" maskUnits="userSpaceOnUse" x="100" y="90" width="180" height="190">
+          <circle class="anel-trilha" cx="187.6" cy="195" r="63" fill="none" stroke="#fff" stroke-width="32" pathLength="100" transform="rotate(86 187.6 195)"/>
+        </mask>
+        <linearGradient id="g-fogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".22" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <mask id="m-fogo" maskUnits="userSpaceOnUse" x="100" y="40" width="180" height="250">
+          <rect class="fogo-sobe" x="140" y="60" width="130" height="210" fill="url(#g-fogo)"/>
+        </mask>
+      </defs>
+      <g mask="url(#m-anel)" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"><path d="M 132.898438 196.332031 C 132.886719 195.882812 132.882812 195.433594 132.882812 194.980469 C 132.882812 172.304688 146.714844 152.859375 166.414062 144.59375 C 166.375 140.230469 166.839844 135.878906 168.175781 131.65625 C 141.027344 139.945312 121.28125 165.15625 121.28125 194.980469 C 121.28125 227.925781 145.375 255.246094 176.929688 260.339844 C 151.492188 250.011719 133.441406 225.3125 132.898438 196.332031 Z M 132.898438 196.332031"/><path d="M 187.695312 261.195312 L 185.828125 258.898438 C 183.210938 255.671875 181.0625 252.378906 179.363281 249 C 153.484375 245.101562 133.546875 223.101562 132.898438 196.332031 C 133.441406 225.3125 151.492188 250.011719 176.929688 260.339844 C 180.398438 260.902344 183.960938 261.199219 187.589844 261.199219 C 187.625 261.199219 187.660156 261.195312 187.695312 261.195312 Z M 187.695312 261.195312"/><path d="M 187.554688 128.765625 C 189.164062 132.820312 191.847656 136.597656 194.464844 140.273438 C 194.601562 140.460938 194.738281 140.644531 194.871094 140.835938 C 221.644531 144.390625 242.300781 167.273438 242.300781 194.980469 C 242.300781 212.804688 233.753906 228.632812 220.527344 238.605469 C 217.113281 241.042969 214.3125 241.808594 212.234375 241.519531 C 217.742188 243.578125 230.945312 245.8125 244.882812 228.339844 C 250.613281 218.542969 253.902344 207.144531 253.902344 194.980469 C 253.902344 158.398438 224.191406 128.746094 187.554688 128.765625 Z M 187.554688 128.765625"/></g>
+      <g mask="url(#m-fogo)"><g class="fogo" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"><path d="M 212.234375 241.519531 C 207.210938 240.8125 206.378906 233.953125 211.238281 229.625 C 211.640625 229.320312 212.042969 229.011719 212.433594 228.695312 C 212.433594 228.695312 212.4375 228.695312 212.4375 228.691406 C 215.339844 226.359375 217.886719 223.757812 219.539062 220.445312 C 221.96875 215.578125 222.027344 209.921875 221.507812 204.535156 C 220.988281 199.152344 219.945312 193.769531 220.347656 188.371094 C 220.753906 182.976562 222.871094 177.382812 227.394531 174.25 C 222.148438 176.222656 217.722656 181.3125 215.53125 186.359375 C 213.339844 191.40625 212.832031 197.019531 213.144531 202.492188 C 213.242188 204.214844 213.402344 206.023438 212.664062 207.585938 C 211.925781 209.15625 209.910156 210.300781 208.351562 209.484375 C 206.617188 208.570312 206.683594 206.152344 207.042969 204.261719 C 208.148438 198.410156 209.730469 192.652344 210.609375 186.765625 C 211.488281 180.882812 211.640625 174.78125 209.90625 169.082031 C 209.082031 166.382812 207.796875 163.777344 206.089844 161.503906 C 201.214844 155.015625 196.332031 148.894531 191.625 142.289062 C 188.277344 137.59375 184.871094 132.769531 183.367188 127.242188 C 181.867188 121.710938 182.980469 116.039062 186.773438 111.195312 C 179.402344 115.800781 174.582031 123.863281 171.785156 131.847656 C 168.9375 139.972656 169.800781 148.855469 171.160156 157.339844 C 172.515625 165.820312 174.339844 174.398438 173.292969 182.921875 C 173.09375 184.523438 172.5625 186.394531 171 186.910156 C 169.785156 187.3125 168.414062 186.648438 167.632812 185.660156 C 166.851562 184.667969 166.53125 183.414062 166.234375 182.199219 C 165.21875 177.964844 164.285156 173.605469 161.933594 169.914062 C 160.097656 167.027344 157.164062 164.589844 153.847656 163.824219 C 159.152344 170.558594 159.777344 181.476562 157.539062 189.453125 C 155.265625 197.5625 153.851562 204.992188 154.542969 213.371094 C 155.640625 226.667969 164.363281 239.121094 176.667969 244.957031 C 169.695312 236.179688 166.667969 221.867188 171.011719 211.605469 C 174.328125 203.765625 180.671875 197.59375 185.714844 190.6875 C 190.761719 183.78125 194.660156 175.050781 192.066406 166.957031 C 196.722656 172.890625 195.75 182.292969 194.386719 189.644531 C 193.027344 196.996094 189.714844 203.839844 186.703125 210.710938 C 183.691406 217.578125 180.921875 224.742188 180.75 232.210938 C 180.75 232.210938 180.695312 232.667969 180.679688 233.492188 C 180.308594 250.777344 198.089844 262.632812 213.972656 255.75 C 226.960938 250.117188 237.792969 240.453125 244.882812 228.339844 C 230.945312 245.8125 217.742188 243.578125 212.234375 241.519531 Z M 212.234375 241.519531"/></g></g>
+    </svg>
+  </div>
+  <div class="preload-nome">UMADEJE</div>
+  <button type="button" class="preload-entrar" id="preload-entrar" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>Toque para entrar</button>
+</div>
+<script>
+(function(){
+  var p = document.getElementById('preload'), html = document.documentElement;
+  if (/[?&]print=1/.test(location.search)) { p.parentNode.removeChild(p); return; }
+  p.style.animation = 'none'; // com o código rodando, quem fecha a abertura é ele
+  html.classList.add('carregando');
+  var inicio = Date.now(), feito = false;
+  var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MINIMO = reduzido ? 700 : 2900; // tempo pra animação terminar
+  function sair(){
+    if (feito) return; feito = true;
+    var v = window.__videoFundo, abriu = false;
+    function fechar(){
+      p.classList.add('saindo');
+      html.classList.remove('carregando');
+      setTimeout(function(){ if (p.parentNode) p.parentNode.removeChild(p); }, 950);
+    }
+    function abrir(){
+      if (abriu) return; abriu = true;
+      setTimeout(function(){
+        // celular: o navegador só deixa o vídeo ter som depois de um toque.
+        // Então a abertura termina com "Toque para entrar", e esse toque já liga o som.
+        if (window.__entrarComSom) {
+          var b = document.getElementById('preload-entrar');
+          p.removeAttribute('aria-hidden');
+          b.hidden = false;
+          b.addEventListener('click', function(){ window.__entrarComSom(); fechar(); }, { once: true });
+        } else fechar();
+      }, Math.max(0, MINIMO - (Date.now() - inicio)));
+    }
+    // espera o vídeo de fundo estar pronto pra tocar (no máximo 2,5 s a mais)
+    if (v && v.readyState < 3) { v.addEventListener('canplay', abrir, { once: true }); setTimeout(abrir, 2500); }
+    else abrir();
+  }
+  if (document.readyState === 'complete') sair(); else window.addEventListener('load', sair);
+  setTimeout(sair, 7000); // se algo demorar demais, a página abre mesmo assim
+})();
+</script>
+
+<!-- =========================================================
+     DADOS DO EVENTO: troque aqui quando tiver as informações.
+     O que estiver vazio aparece como "a confirmar" na página.
+     ========================================================= -->
+<script>
+const EVENTO = {
+  nome: 'ACAMP UMADEJE 2027',
+  mes: 'Fevereiro de 2027',
+  data: '5 a 9 de fevereiro', // dia 5 (sexta) é só a viagem
+  viagem: 'Sexta, dia 5',
+  saida: '',           // ex.: 'Templo Central, 12/02 às 20h'
+  volta: '',           // ex.: 'Templo Central, 15/02 às 19h'
+  valor: '',           // ex.: 'R$ 200,00'
+  sinal: '',           // ex.: 'R$ 80,00'
+  prazoRestante: '',   // ex.: '10/01/2027'
+  whatsappEquipe: '',  // número da equipe com DDI e DDD, só números. ex.: '5586999999999'
+  enderecoPlanilha: '' // endereço do "App da Web" do Google (liga a página à planilha)
+};
+</script>
+
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#"><img src="chama.png" width="36" height="41" alt="">UMADEJE</a>
+    <span class="selo">Inscrições abertas</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-fundo" aria-hidden="true">
+    <video id="video-fundo" muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="video-celular" id="caixa-video-celular">
+    <video id="video-celular" muted loop playsinline preload="metadata" poster="video-celular-capa.jpg"></video>
+    <button type="button" class="tocar-video" id="tocar-video" aria-label="Tocar o vídeo" hidden><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+    <button type="button" class="som-video" id="som-video"><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
+  </div>
+  <div class="container hero-conteudo">
+    <div class="hero-copy reveal in">
+      <p class="kicker">UMADEJE apresenta</p>
+      <h1 class="hero-title"><span class="linha">ACAMP <span class="ano" data-txt="2027">2027</span></span></h1>
+      <p class="hero-sub">A experiência que vai marcar sua&nbsp;vida.</p>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-mes></span></li>
+        <li data-chip-viagem><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M4 10.5h16M7.5 20.5v-3.5M16.5 20.5v-3.5M8 14h.01M16 14h.01"/></svg><span></span></li>
+      </ul>
+      <div class="acao">
+        <a class="btn" href="#inscricao">Fazer minha inscrição
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="btn-video" id="abrir-video"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Assistir o vídeo</span></button>
+      </div>
+    </div>
+  </div>
+  <a class="rolar" href="#inscricao"><span>Role</span><i></i></a>
+</section>
+
+<div class="faixas" aria-hidden="true">
+  <div class="faixa faixa-a"><div class="trilho" data-faixa></div></div>
+  <div class="faixa faixa-b"><div class="trilho" data-faixa></div></div>
+</div>
+
+<dialog class="modal-video" id="modal-video" aria-label="Vídeo do ACAMP UMADEJE 2027">
+  <button type="button" class="fechar" id="fechar-video">Fechar ✕</button>
+  <video id="video-completo" controls playsinline preload="none" poster="fundo-poster.jpg" src="video-completo.mp4"></video>
+</dialog>
+
+<section class="inscricao" id="inscricao">
+  <div class="container insc-grid">
+
+    <div class="insc-cab">
+      <span class="eyebrow reveal">Inscrição</span>
+      <h2 class="titulo-secao reveal">Garanta sua vaga <br class="quebra-desktop">em 3 passos</h2>
+    </div>
+
+    <aside class="insc-info">
+      <ol class="passos">
+        <li class="reveal"><b data-txt="01">01</b><div><h3>Preencha a ficha</h3><p>Seus dados, sua saúde e um contato de emergência.</p></div></li>
+        <li class="reveal"><b data-txt="02">02</b><div><h3>Pague o sinal</h3><p>A vaga só fica garantida com o sinal<span data-se="sinal" data-modelo=" de {v}"></span>. A equipe chama você no WhatsApp pra combinar.</p></div></li>
+        <li class="reveal"><b data-txt="03">03</b><div><h3>Quite o restante</h3><p>Pode ser à vista ou parcelado, no Pix ou no cartão<span data-se="prazoRestante" data-modelo=", até {v}"></span>.</p></div></li>
+      </ol>
+      <dl class="ficha reveal" id="ficha">
+        <div data-linha="data"><dt>Data</dt><dd data-campo="data"></dd></div>
+        <div data-linha="viagem"><dt>Viagem</dt><dd data-campo="viagem"></dd></div>
+        <div data-linha="valor"><dt>Inscrição</dt><dd data-campo="valor"></dd></div>
+        <div data-linha="saida"><dt>Saída</dt><dd data-campo="saida"></dd></div>
+        <div data-linha="volta"><dt>Volta</dt><dd data-campo="volta"></dd></div>
+      </dl>
+      <p class="ficha-breve reveal" id="ficha-breve" hidden><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ficha-breve-texto">Valor e horários saem em breve.</span></p>
+    </aside>
+
+    <div class="cartao reveal" id="cartao">
+      <form id="form" novalidate autocomplete="on">
+        <div id="area-form">
+          <div class="cab-form">
+            <h2>Ficha de inscrição</h2>
+            <span class="contagem" id="contagem">Etapa 1 de 4</span>
+          </div>
+          <div class="barra"><i id="barra"></i></div>
+          <ol class="nomes-etapas" id="nomes-etapas">
+            <li data-e="1" class="ativa">Você</li>
+            <li data-e="2">Saúde</li>
+            <li data-e="3">Responsável</li>
+            <li data-e="4">Pagamento</li>
+          </ol>
+
+          <!-- ETAPA 1 -->
+          <fieldset class="etapa ativa" data-etapa="1">
+            <legend>Sobre você</legend>
+            <p class="intro">Do jeito que está no seu documento.</p>
+            <div class="campos">
+              <div class="campo">
+                <label for="nome">Nome e sobrenome</label>
+                <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="idade">Idade</label>
+                <input type="number" id="idade" name="idade" inputmode="numeric" min="1" max="99" placeholder="Ex.: 17" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="whatsapp">Seu WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="(86) 99999-9999" data-fone required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="congregacao">Congregação</label>
+                <input type="text" id="congregacao" name="congregacao" placeholder="Nome da sua congregação" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="campo">Campo</label>
+                <input type="text" id="campo" name="campo" placeholder="Nome do seu campo" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 2 -->
+          <fieldset class="etapa" data-etapa="2">
+            <legend>Saúde e cuidados</legend>
+            <p class="intro">Pra equipe cuidar bem de você durante o acamp.</p>
+            <div class="campos">
+              <div class="campo" data-grupo="restricao">
+                <span class="rotulo" id="r-restricao">Tem alguma restrição alimentar?</span>
+                <span class="dica">Ex.: intolerância à lactose, vegetariano.</span>
+                <div class="seg" role="radiogroup" aria-labelledby="r-restricao">
+                  <label><input type="radio" name="restricao" value="Não" required><span>Não</span></label>
+                  <label><input type="radio" name="restricao" value="Sim"><span>Sim</span></label>
+                </div>
+                <div class="qual" hidden><input type="text" name="restricao_qual" placeholder="Qual?" aria-label="Qual restrição alimentar?"></div>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo" data-grupo="alergia">
+                <span class="rotulo" id="r-alergia">Tem alguma alergia?</span>
+                <span class="dica">Comida, remédio, picada de inseto, poeira…</span>
+                <div class="seg" role="radiogroup" aria-labelledby="r-alergia">
+                  <label><input type="radio" name="alergia" value="Não" required><span>Não</span></label>
+                  <label><input type="radio" name="alergia" value="Sim"><span>Sim</span></label>
+                </div>
+                <div class="qual" hidden><input type="text" name="alergia_qual" placeholder="Qual?" aria-label="Qual alergia?"></div>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo" data-grupo="saude">
+                <span class="rotulo" id="r-saude">Tem alguma doença ou toma remédio todo dia?</span>
+                <div class="seg" role="radiogroup" aria-labelledby="r-saude">
+                  <label><input type="radio" name="saude" value="Não" required><span>Não</span></label>
+                  <label><input type="radio" name="saude" value="Sim"><span>Sim</span></label>
+                </div>
+                <div class="qual" hidden><input type="text" name="saude_qual" placeholder="Qual doença ou remédio?" aria-label="Qual doença ou remédio?"></div>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <span class="rotulo">Contato de emergência</span>
+                <span class="dica">Um familiar que <b>não</b> vai ao acamp, com WhatsApp.</span>
+              </div>
+              <div class="campo metade">
+                <label for="emerg_nome">Nome</label>
+                <input type="text" id="emerg_nome" name="emerg_nome" placeholder="Nome do familiar" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="emerg_parentesco">Parentesco</label>
+                <input type="text" id="emerg_parentesco" name="emerg_parentesco" placeholder="Ex.: mãe, pai, tia" required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <label for="emerg_whats">WhatsApp do familiar</label>
+                <input type="tel" id="emerg_whats" name="emerg_whats" inputmode="tel" placeholder="(86) 99999-9999" data-fone required>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 3 (só para menor de 18) -->
+          <fieldset class="etapa" data-etapa="3">
+            <legend>Seu responsável</legend>
+            <p class="intro">Como você tem menos de 18 anos, precisamos do contato de um responsável.</p>
+            <div class="campos">
+              <div class="campo" id="aviso-14" hidden>
+                <div class="aviso">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+                  <p>Quem tem menos de 14 anos só vai ao acamp com um responsável acompanhando. Pode ser até um jovem da sua congregação.</p>
+                </div>
+              </div>
+              <div class="campo metade">
+                <label for="resp_nome">Nome do responsável</label>
+                <input type="text" id="resp_nome" name="resp_nome" placeholder="Nome completo" data-req-menor>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo metade">
+                <label for="resp_whats">WhatsApp do responsável</label>
+                <input type="tel" id="resp_whats" name="resp_whats" inputmode="tel" placeholder="(86) 99999-9999" data-fone data-req-menor>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo" id="campo-acompanhante" hidden>
+                <label for="acompanhante">Quem vai acompanhar você no acamp?</label>
+                <input type="text" id="acompanhante" name="acompanhante" placeholder="Nome e telefone">
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <label class="check"><input type="checkbox" name="resp_ciente" value="Sim" data-req-menor><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Meu responsável sabe e concorda com a minha inscrição.</label>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ETAPA 4 -->
+          <fieldset class="etapa" data-etapa="4">
+            <legend>Pagamento e confirmação</legend>
+            <p class="intro">Depois da inscrição, a equipe chama você no WhatsApp pra finalizar o pagamento.</p>
+            <div class="campos">
+              <div class="campo" data-grupo="pagamento">
+                <span class="rotulo">Como você prefere pagar?</span>
+                <div class="opcoes-pag" role="radiogroup">
+                  <label class="pag"><input type="radio" name="pagamento" value="Pix" required><span class="pag-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8.5 12h7"/></svg>Pix</span></label>
+                  <label class="pag"><input type="radio" name="pagamento" value="Cartão de crédito"><span class="pag-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Cartão de crédito</span></label>
+                  <label class="pag"><input type="radio" name="pagamento" value="Em espécie"><span class="pag-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>Em espécie</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <div class="aviso">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>
+                  <ul>
+                    <li>O sinal não é devolvido em nenhuma hipótese: ele é a reserva da sua vaga.</li>
+                    <li>Falta sem justificativa no dia da saída ou da volta não tem estorno.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="campo">
+                <div class="termo" tabindex="0" aria-label="Termo de ciência">
+                  <strong>Termo de ciência e condições da inscrição</strong>
+                  <p>Ao realizar minha inscrição, declaro estar ciente e de acordo que minha participação no <span data-nome></span> inclui o envolvimento nas atividades previstas na programação do evento, como cultos, gincanas/dinâmicas, momentos de comunhão e demais atividades coletivas que possam ocorrer durante o acampamento.</p>
+                  <p>Declaro, ainda, estar ciente de que, em caso de desistência, cancelamento ou não comparecimento, por qualquer motivo, o valor pago na inscrição não será reembolsado (não haverá ressarcimento).</p>
+                </div>
+              </div>
+              <div class="campo">
+                <label class="check"><input type="checkbox" name="termo" value="Estou ciente" required><span class="caixa"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Li o termo e estou ciente.</label>
+                <p class="erro" aria-live="polite"></p>
+              </div>
+              <div class="campo">
+                <details class="resumo" id="resumo">
+                  <summary>Conferir meus dados</summary>
+                  <dl id="resumo-lista"></dl>
+                </details>
+              </div>
+            </div>
+          </fieldset>
+
+          <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="botoes">
+            <button type="button" class="btn-voltar" id="voltar" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Voltar</button>
+            <button type="submit" class="btn" id="avancar">Continuar
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+
+          <div class="falha" id="falha" hidden role="alert">
+            <p id="falha-texto">Não conseguimos enviar agora. Seus dados estão guardados neste aparelho.</p>
+            <div class="linha-btns">
+              <button type="button" class="btn-sec" id="tentar">Tentar de novo</button>
+              <a class="btn-sec" id="falha-whats" href="#" target="_blank" rel="noopener" hidden>Mandar pelo WhatsApp</a>
+            </div>
+          </div>
+
+          <p class="privacidade"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Seus dados ficam só com a equipe da UMADEJE e servem só pro acamp.</p>
+        </div>
+
+        <div class="sucesso" id="sucesso" hidden>
+          <div class="selo-ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2>Inscrição recebida!</h2>
+          <p id="sucesso-texto">Tudo certo. Guarde o seu código.</p>
+          <div class="codigo"><small>Seu código</small><b id="codigo">UMJ-0000</b></div>
+          <ol class="proximo">
+            <li><b>01</b><span>A equipe chama você no WhatsApp <span id="sucesso-fone"></span>.</span></li>
+            <li><b>02</b><span>Você paga o sinal<span data-se="sinal" data-modelo=" de {v}"></span> e a vaga fica garantida.</span></li>
+          </ol>
+          <button type="button" class="btn-sec" id="outra">Inscrever outra pessoa</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="container">
+    <span class="marca"><img src="chama.png" width="36" height="41" alt="">UMADEJE</span>
+    <p>União de Mocidade da Assembleia de Deus · Jardim Europa</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document.documentElement;
+  var params = new URLSearchParams(location.search);
+  if (params.has('print')) doc.classList.add('print');
+  var MODO_TESTE = params.has('teste');
+
+  /* ---------- armazenamento local (protegido) ---------- */
+  var guarda = {
+    ler: function(k, padrao){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; } catch(e){ return padrao; } },
+    gravar: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+    apagar: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+  var CHAVE_RASCUNHO = 'acamp27_rascunho';
+  var CHAVE_FILA = 'acamp27_fila';
+
+  /* ---------- dados do evento na página ---------- */
+  document.querySelectorAll('[data-campo]').forEach(function(el){
+    var v = EVENTO[el.getAttribute('data-campo')];
+    if (v) { el.textContent = v; }
+    else { el.textContent = 'a confirmar'; el.classList.add('confirmar'); }
+  });
+  document.querySelectorAll('[data-mes]').forEach(function(el){ el.textContent = EVENTO.data ? EVENTO.data + ' · ' + EVENTO.mes.replace(/^.* de /,'') : EVENTO.mes; });
+  document.querySelectorAll('[data-nome]').forEach(function(el){ el.textContent = EVENTO.nome; });
+  // trechos de frase que só aparecem quando o dado existe
+  document.querySelectorAll('[data-se]').forEach(function(el){
+    var v = EVENTO[el.getAttribute('data-se')];
+    if (v) el.textContent = el.getAttribute('data-modelo').replace('{v}', v); else el.remove();
+  });
+  // nada definido ainda: uma linha só no lugar da tabela
+  // tabela do evento: só aparece o que já está definido; o resto vira uma linha "em breve"
+  document.querySelectorAll('[data-linha]').forEach(function(l){ if (!EVENTO[l.getAttribute('data-linha')]) l.remove(); });
+  if (!document.querySelector('[data-linha]')) document.getElementById('ficha').hidden = true;
+  var faltaValor = !EVENTO.valor, faltaHora = !EVENTO.saida || !EVENTO.volta;
+  if (faltaValor || faltaHora) {
+    document.getElementById('ficha-breve-texto').textContent =
+      faltaValor && faltaHora ? 'Valor e horários saem em breve.' : faltaValor ? 'Valor sai em breve.' : 'Horários de saída e volta saem em breve.';
+    document.getElementById('ficha-breve').hidden = false;
+  }
+  // chip do topo: dia da viagem
+  var chipViagem = document.querySelector('[data-chip-viagem]');
+  if (chipViagem) {
+    if (EVENTO.viagem) chipViagem.querySelector('span').textContent = 'Viagem na ' + EVENTO.viagem.charAt(0).toLowerCase() + EVENTO.viagem.slice(1);
+    else chipViagem.remove();
+  }
+  // chip de saída: só aparece se a saída estiver definida
+  document.querySelectorAll('[data-curto]').forEach(function(el){ if (!EVENTO.saida) el.closest('li').remove(); });
+
+  /* vídeos da 1ª dobra
+     celular: o vídeo inteiro, deitado, tocando sem som (ele tem legenda) + botão de som
+     computador: trecho de fundo na tela toda + botão que abre o vídeo inteiro com som */
+  (function(){
+    if (doc.classList.contains('print')) return;
+    var celular = window.matchMedia && matchMedia('(max-width: 768px)').matches;
+    var reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var economia = !!(navigator.connection && navigator.connection.saveData);
+    var tocar = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); return p; };
+    var botao = document.getElementById('abrir-video');
+
+    if (celular) {
+      var vc = document.getElementById('video-celular');
+      var som = document.getElementById('som-video');
+      var play = document.getElementById('tocar-video');
+      vc.src = 'video-celular-completo.mp4';
+      window.__videoFundo = vc; // a abertura espera ele ficar pronto
+      botao.querySelector('span').textContent = 'Assistir em tela cheia';
+      var marcarSom = function(){
+        som.classList.toggle('ligado', !vc.muted);
+        som.querySelector('span').textContent = vc.muted ? 'Ativar som' : 'Som ligado';
+      };
+      // com som, o vídeo toca uma vez inteiro; depois volta a rodar sem som
+      var ligarSom = function(doComeco){
+        vc.muted = false; vc.loop = false;
+        if (doComeco) vc.currentTime = 0;
+        tocar(vc); marcarSom();
+      };
+      var desligarSom = function(){ vc.muted = true; vc.loop = true; marcarSom(); if (vc.paused) tocar(vc); };
+      vc.addEventListener('ended', function(){ desligarSom(); });
+      window.__entrarComSom = function(){ ligarSom(true); };
+      som.addEventListener('click', function(){ if (vc.muted) ligarSom(false); else desligarSom(); });
+      play.addEventListener('click', function(){ play.hidden = true; ligarSom(false); });
+      vc.addEventListener('play', function(){ play.hidden = true; });
+      // quando a pessoa desce pra ficha, o som desliga sozinho
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(es){
+          es.forEach(function(e){ if (e.intersectionRatio < 0.25 && !vc.muted && !document.fullscreenElement && !vc.webkitDisplayingFullscreen) desligarSom(); });
+        }, { threshold: [0, 0.25] }).observe(document.getElementById('caixa-video-celular'));
+      }
+      // tela cheia com som: no celular deitado o vídeo ocupa a tela toda
+      botao.addEventListener('click', function(){
+        ligarSom(true);
+        if (vc.requestFullscreen) {
+          vc.requestFullscreen().then(function(){
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){});
+          }).catch(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        } else if (vc.webkitEnterFullscreen) {
+          vc.webkitEnterFullscreen(); // iPhone
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      document.addEventListener('fullscreenchange', function(){
+        if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+      });
+      // com a abertura na tela, o vídeo só começa no toque de "Toque para entrar" (já com som)
+      if (document.getElementById('preload')) { vc.preload = 'auto'; vc.load(); return; }
+      // sem abertura: começa sem som (regra do navegador) e o botão "Ativar som" liga
+      if (reduzido || economia) { vc.preload = 'none'; play.hidden = false; return; }
+      vc.muted = true;
+      var p = vc.play();
+      if (p && p.catch) p.catch(function(){ play.hidden = false; }); // celular em modo economia: mostra o play
+      return;
+    }
+
+    // computador
+    var v = document.getElementById('video-fundo');
+    if (!reduzido && !economia) {
+      v.poster = 'fundo-poster.jpg';
+      v.src = 'fundo-desktop.mp4';
+      v.muted = true;
+      tocar(v);
+      window.__videoFundo = v;
+    }
+    var modal = document.getElementById('modal-video');
+    var completo = document.getElementById('video-completo');
+    botao.addEventListener('click', function(){
+      if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
+      if (window.__videoFundo) window.__videoFundo.pause();
+      tocar(completo);
+    });
+    function fechar(){ if (modal.close) modal.close(); else modal.removeAttribute('open'); }
+    document.getElementById('fechar-video').addEventListener('click', fechar);
+    modal.addEventListener('click', function(e){ if (e.target === modal) fechar(); });
+    modal.addEventListener('close', function(){
+      completo.pause();
+      if (window.__videoFundo) tocar(window.__videoFundo);
+    });
+  })();
+
+  /* faixas */
+  var textoFaixa = (EVENTO.nome + ' — Inscrições abertas — ').toUpperCase();
+  document.querySelectorAll('[data-faixa]').forEach(function(t){
+    var html = '';
+    for (var i = 0; i < 16; i++) html += '<span>' + textoFaixa + '</span>';
+    t.innerHTML = html;
+  });
+
+  /* títulos sem palavra sozinha na última linha */
+  document.querySelectorAll('h2, h3').forEach(function(h){
+    if (h.children.length) return;
+    var t = h.textContent.trim().split(/\s+/);
+    if (t.length > 2) h.innerHTML = t.slice(0,-2).join(' ') + ' ' + t.slice(-2).join('&nbsp;');
+  });
+
+  /* animação ao rolar */
+  if ('IntersectionObserver' in window && !doc.classList.contains('print')) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- formulário ---------- */
+  var form = document.getElementById('form');
+  var etapas = Array.prototype.slice.call(form.querySelectorAll('.etapa'));
+  var btnAvancar = document.getElementById('avancar');
+  var btnVoltar = document.getElementById('voltar');
+  var cartao = document.getElementById('cartao');
+  var atual = 1;
+
+  function idade(){ var n = parseInt(form.idade.value, 10); return isNaN(n) ? null : n; }
+  function menor(){ var i = idade(); return i !== null && i < 18; }
+  function menor14(){ var i = idade(); return i !== null && i < 14; }
+  function etapasAtivas(){ return menor() ? [1,2,3,4] : [1,2,4]; }
+
+  function digitos(v){ return (v || '').replace(/\D/g, ''); }
+  function mascaraFone(v){
+    var d = digitos(v);
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    d = d.slice(0, 11);
+    if (!d.length) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 6) return '(' + d.slice(0,2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+    return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  }
+  form.querySelectorAll('[data-fone]').forEach(function(inp){
+    inp.addEventListener('input', function(){ inp.value = mascaraFone(inp.value); });
+  });
+
+  /* Sim / Não: mostra o "qual?" */
+  ['restricao','alergia','saude'].forEach(function(g){
+    var caixa = form.querySelector('[data-grupo="' + g + '"]');
+    var qual = caixa.querySelector('.qual');
+    form.querySelectorAll('input[name="' + g + '"]').forEach(function(r){
+      r.addEventListener('change', function(ev){
+        var sim = form.querySelector('input[name="' + g + '"]:checked').value === 'Sim';
+        qual.hidden = !sim;
+        if (sim && ev.isTrusted) qual.querySelector('input').focus();
+        limparErro(caixa);
+      });
+    });
+  });
+
+  /* idade muda a etapa 3 */
+  function ajustarMenor(){
+    document.getElementById('aviso-14').hidden = !menor14();
+    document.getElementById('campo-acompanhante').hidden = !menor14();
+    atualizarProgresso();
+  }
+  form.idade.addEventListener('input', ajustarMenor);
+
+  function campoDe(el){ return el.closest('.campo'); }
+  function erro(el, msg){
+    var c = campoDe(el); if (!c) return;
+    c.classList.add('invalido');
+    var p = c.querySelector('.erro'); if (p) p.textContent = msg;
+  }
+  function limparErro(c){ if (!c) return; c.classList.remove('invalido'); var p = c.querySelector('.erro'); if (p) p.textContent = ''; }
+  form.addEventListener('input', function(e){ limparErro(campoDe(e.target)); salvarRascunho(); });
+  form.addEventListener('change', function(e){ limparErro(campoDe(e.target)); salvarRascunho(); });
+
+  function validarEtapa(n){
+    var fs = form.querySelector('[data-etapa="' + n + '"]');
+    var primeiro = null;
+    function falhou(el, msg){ erro(el, msg); if (!primeiro) primeiro = el; }
+    var valor = function(name){ return (form[name] && form[name].value || '').trim(); };
+
+    if (n === 1) {
+      var nome = valor('nome');
+      if (!nome) falhou(form.nome, 'Escreva seu nome.');
+      else if (nome.split(/\s+/).length < 2) falhou(form.nome, 'Escreva nome e sobrenome.');
+      var i = idade();
+      if (i === null) falhou(form.idade, 'Escreva sua idade.');
+      else if (i < 1 || i > 99) falhou(form.idade, 'Confira a idade.');
+      var w = digitos(form.whatsapp.value);
+      if (!w) falhou(form.whatsapp, 'Escreva seu WhatsApp.');
+      else if (w.length < 10) falhou(form.whatsapp, 'Coloque o DDD. Ex.: (86) 99999-9999');
+      if (!valor('congregacao')) falhou(form.congregacao, 'Escreva sua congregação.');
+      if (!valor('campo')) falhou(form.campo, 'Escreva seu campo.');
+    }
+    if (n === 2) {
+      ['restricao','alergia','saude'].forEach(function(g){
+        var marcado = form.querySelector('input[name="' + g + '"]:checked');
+        var r = form.querySelector('input[name="' + g + '"]');
+        if (!marcado) falhou(r, 'Escolha Sim ou Não.');
+        else if (marcado.value === 'Sim' && !valor(g + '_qual')) falhou(form[g + '_qual'], 'Conte qual.');
+      });
+      if (!valor('emerg_nome')) falhou(form.emerg_nome, 'Escreva o nome do familiar.');
+      if (!valor('emerg_parentesco')) falhou(form.emerg_parentesco, 'Escreva o parentesco.');
+      var ew = digitos(form.emerg_whats.value);
+      if (!ew) falhou(form.emerg_whats, 'Escreva o WhatsApp do familiar.');
+      else if (ew.length < 10) falhou(form.emerg_whats, 'Coloque o DDD. Ex.: (86) 99999-9999');
+      else if (ew === digitos(form.whatsapp.value)) falhou(form.emerg_whats, 'Tem que ser o número de outra pessoa, que não vai ao acamp.');
+    }
+    if (n === 3 && menor()) {
+      if (!valor('resp_nome')) falhou(form.resp_nome, 'Escreva o nome do responsável.');
+      var rw = digitos(form.resp_whats.value);
+      if (!rw) falhou(form.resp_whats, 'Escreva o WhatsApp do responsável.');
+      else if (rw.length < 10) falhou(form.resp_whats, 'Coloque o DDD. Ex.: (86) 99999-9999');
+      if (menor14() && !valor('acompanhante')) falhou(form.acompanhante, 'Diga quem vai acompanhar você.');
+      if (!form.resp_ciente.checked) falhou(form.resp_ciente, 'Seu responsável precisa estar ciente.');
+    }
+    if (n === 4) {
+      if (!form.querySelector('input[name="pagamento"]:checked')) falhou(form.querySelector('input[name="pagamento"]'), 'Escolha uma forma de pagamento.');
+      if (!form.termo.checked) falhou(form.termo, 'Marque que você leu o termo.');
+    }
+    if (primeiro) {
+      var alvo = primeiro.type === 'radio' || primeiro.type === 'checkbox' ? campoDe(primeiro) : primeiro;
+      if (alvo.focus && primeiro.type !== 'radio' && primeiro.type !== 'checkbox') primeiro.focus({ preventScroll: true });
+      campoDe(primeiro).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    return true;
+  }
+
+  function atualizarProgresso(){
+    var lista = etapasAtivas();
+    var pos = lista.indexOf(atual) + 1;
+    document.getElementById('contagem').textContent = 'Etapa ' + pos + ' de ' + lista.length;
+    document.getElementById('barra').style.width = (pos / lista.length * 100) + '%';
+    document.querySelectorAll('#nomes-etapas li').forEach(function(li){
+      var e = parseInt(li.getAttribute('data-e'), 10);
+      li.hidden = lista.indexOf(e) === -1;
+      li.classList.toggle('ativa', e === atual);
+      li.classList.toggle('feita', lista.indexOf(e) > -1 && lista.indexOf(e) < lista.indexOf(atual));
+    });
+    btnVoltar.hidden = pos === 1;
+    var ultimo = pos === lista.length;
+    btnAvancar.innerHTML = (ultimo ? 'Confirmar inscrição' : 'Continuar') +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  }
+
+  function irPara(n, rolar){
+    atual = n;
+    etapas.forEach(function(fs){ fs.classList.toggle('ativa', parseInt(fs.getAttribute('data-etapa'), 10) === n); });
+    if (n === 4) montarResumo();
+    atualizarProgresso();
+    if (rolar) {
+      var topo = cartao.getBoundingClientRect().top + window.pageYOffset - 16;
+      if (Math.abs(window.pageYOffset - topo) > 40) window.scrollTo({ top: topo, behavior: 'smooth' });
+    }
+  }
+
+  btnVoltar.addEventListener('click', function(){
+    var lista = etapasAtivas();
+    var i = lista.indexOf(atual);
+    if (i > 0) irPara(lista[i - 1], true);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validarEtapa(atual)) return;
+    var lista = etapasAtivas();
+    var i = lista.indexOf(atual);
+    if (i < lista.length - 1) { irPara(lista[i + 1], true); return; }
+    enviar();
+  });
+
+  /* ---------- dados ---------- */
+  function simNao(g){
+    var m = form.querySelector('input[name="' + g + '"]:checked');
+    if (!m) return '';
+    return m.value === 'Sim' ? 'Sim: ' + (form[g + '_qual'].value || '').trim() : 'Não';
+  }
+  function coletar(){
+    var v = function(n){ return (form[n] && form[n].value || '').trim(); };
+    var eMenor = menor();
+    return {
+      nome: v('nome'),
+      idade: idade(),
+      whatsapp: form.whatsapp.value,
+      congregacao: v('congregacao'),
+      campo: v('campo'),
+      restricao: simNao('restricao'),
+      alergia: simNao('alergia'),
+      saude: simNao('saude'),
+      emerg_nome: v('emerg_nome'),
+      emerg_parentesco: v('emerg_parentesco'),
+      emerg_whats: form.emerg_whats.value,
+      menor: eMenor ? 'Sim' : 'Não',
+      resp_nome: eMenor ? v('resp_nome') : '',
+      resp_whats: eMenor ? form.resp_whats.value : '',
+      resp_ciente: eMenor ? (form.resp_ciente.checked ? 'Sim' : 'Não') : '',
+      acompanhante: menor14() ? v('acompanhante') : '',
+      pagamento: (form.querySelector('input[name="pagamento"]:checked') || {}).value || '',
+      termo: form.termo.checked ? 'Estou ciente' : '',
+      site: v('site')
+    };
+  }
+
+  var ROTULOS = [
+    ['nome','Nome'],['idade','Idade'],['whatsapp','WhatsApp'],['congregacao','Congregação'],['campo','Campo'],
+    ['restricao','Restrição alimentar'],['alergia','Alergia'],['saude','Doença ou remédio'],
+    ['emerg_nome','Emergência'],['emerg_parentesco','Parentesco'],['emerg_whats','WhatsApp de emergência'],
+    ['resp_nome','Responsável'],['resp_whats','WhatsApp do responsável'],['acompanhante','Acompanhante'],['pagamento','Pagamento']
+  ];
+  function montarResumo(){
+    var d = coletar(); var dl = document.getElementById('resumo-lista'); dl.innerHTML = '';
+    ROTULOS.forEach(function(r){
+      var val = d[r[0]]; if (val === '' || val === null || val === undefined) return;
+      var dt = document.createElement('dt'); dt.textContent = r[1];
+      var dd = document.createElement('dd'); dd.textContent = val;
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  /* ---------- rascunho (se fechar a página, não perde) ---------- */
+  function salvarRascunho(){
+    var dados = {};
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name || el.name === 'site') return;
+      if (el.type === 'radio') { if (el.checked) dados[el.name] = el.value; }
+      else if (el.type === 'checkbox') dados[el.name] = el.checked;
+      else dados[el.name] = el.value;
+    });
+    guarda.gravar(CHAVE_RASCUNHO, dados);
+  }
+  function restaurarRascunho(){
+    var dados = guarda.ler(CHAVE_RASCUNHO, null); if (!dados) return;
+    Object.keys(dados).forEach(function(k){
+      var els = form.querySelectorAll('[name="' + k + '"]');
+      els.forEach(function(el){
+        if (el.type === 'radio') { el.checked = el.value === dados[k]; if (el.checked) el.dispatchEvent(new Event('change')); }
+        else if (el.type === 'checkbox') el.checked = !!dados[k];
+        else el.value = dados[k];
+      });
+    });
+    ajustarMenor();
+  }
+
+  /* ---------- envio para a planilha ---------- */
+  function novoCodigo(){
+    var letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = '';
+    var rnd = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(5)) : [0,0,0,0,0].map(function(){ return Math.floor(Math.random()*256); });
+    for (var i = 0; i < 5; i++) c += letras[rnd[i] % letras.length];
+    return 'UMJ-' + c;
+  }
+  function mandar(dados){
+    if (!EVENTO.enderecoPlanilha) {
+      if (MODO_TESTE) return new Promise(function(ok){ setTimeout(function(){ ok({ ok: true, teste: true }); }, 1100); });
+      return Promise.reject(new Error('sem-planilha'));
+    }
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, 25000) : null;
+    return fetch(EVENTO.enderecoPlanilha, { method: 'POST', body: JSON.stringify(dados), signal: ctrl ? ctrl.signal : undefined, redirect: 'follow' })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (t) clearTimeout(t); if (!j || !j.ok) throw new Error((j && j.erro) || 'falhou'); return j; });
+  }
+  function tirarDaFila(codigo){
+    var fila = guarda.ler(CHAVE_FILA, []).filter(function(x){ return x.codigo !== codigo; });
+    guarda.gravar(CHAVE_FILA, fila);
+  }
+  var pendente = null;
+  function enviar(){
+    var dados = coletar();
+    if (dados.site) { mostrarSucesso(dados); return; } // robô
+    delete dados.site;
+    dados.codigo = (pendente && pendente.nome === dados.nome) ? pendente.codigo : novoCodigo();
+    dados.enviado_em = new Date().toISOString();
+    pendente = dados;
+    var fila = guarda.ler(CHAVE_FILA, []).filter(function(x){ return x.codigo !== dados.codigo; });
+    fila.push(dados); guarda.gravar(CHAVE_FILA, fila);
+
+    document.getElementById('falha').hidden = true;
+    btnAvancar.disabled = true; btnVoltar.disabled = true;
+    btnAvancar.innerHTML = 'Enviando…<span class="spinner"></span>';
+
+    mandar(dados).then(function(){
+      tirarDaFila(dados.codigo);
+      guarda.apagar(CHAVE_RASCUNHO);
+      pendente = null;
+      mostrarSucesso(dados);
+    }).catch(function(err){
+      var txt = err && err.message === 'sem-planilha'
+        ? 'A ficha ainda não está ligada à planilha. Seus dados estão guardados neste aparelho.'
+        : 'Não conseguimos enviar agora (pode ser a internet). Seus dados estão guardados neste aparelho. Tente de novo.';
+      document.getElementById('falha-texto').textContent = txt;
+      var w = document.getElementById('falha-whats');
+      if (EVENTO.whatsappEquipe) {
+        w.hidden = false;
+        w.href = 'https://wa.me/' + digitos(EVENTO.whatsappEquipe) + '?text=' + encodeURIComponent(textoWhats(dados));
+      }
+      document.getElementById('falha').hidden = false;
+      btnAvancar.disabled = false; btnVoltar.disabled = false;
+      atualizarProgresso();
+    });
+  }
+  document.getElementById('tentar').addEventListener('click', enviar);
+
+  function textoWhats(d){
+    var linhas = ['Inscrição ' + EVENTO.nome + ' (código ' + d.codigo + ')'];
+    ROTULOS.forEach(function(r){ if (d[r[0]]) linhas.push(r[1] + ': ' + d[r[0]]); });
+    linhas.push('Termo: ' + d.termo);
+    return linhas.join('\n');
+  }
+
+  function mostrarSucesso(d){
+    document.getElementById('area-form').hidden = true;
+    document.getElementById('sucesso').hidden = false;
+    document.getElementById('codigo').textContent = d.codigo || 'UMJ';
+    var primeiro = (d.nome || '').split(' ')[0];
+    document.getElementById('sucesso-texto').textContent = (primeiro ? primeiro + ', sua' : 'Sua') + ' ficha chegou para a equipe. Guarde o seu código.';
+    document.getElementById('sucesso-fone').textContent = d.whatsapp || '';
+    var topo = cartao.getBoundingClientRect().top + window.pageYOffset - 16;
+    window.scrollTo({ top: topo, behavior: 'smooth' });
+  }
+  document.getElementById('outra').addEventListener('click', function(){
+    form.reset();
+    form.querySelectorAll('.qual').forEach(function(q){ q.hidden = true; });
+    form.querySelectorAll('.campo').forEach(limparErro);
+    document.getElementById('sucesso').hidden = true;
+    document.getElementById('area-form').hidden = false;
+    btnAvancar.disabled = false; btnVoltar.disabled = false;
+    ajustarMenor(); irPara(1, true);
+    setTimeout(function(){ form.nome.focus({ preventScroll: true }); }, 400);
+  });
+
+  /* inscrição que ficou presa numa visita anterior: tenta de novo sozinha */
+  function reenviarFila(){
+    if (!EVENTO.enderecoPlanilha) return;
+    guarda.ler(CHAVE_FILA, []).forEach(function(d){
+      mandar(d).then(function(){ tirarDaFila(d.codigo); }).catch(function(){});
+    });
+  }
+
+  restaurarRascunho();
+  irPara(1, false);
+  reenviarFila();
+})();
+</script>
+</body>
+</html>
