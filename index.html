@@ -101,6 +101,11 @@ h1,h2,h3{text-wrap:pretty}
 .som-video svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .som-video .on{display:none}
 .som-video.ligado .on{display:block}.som-video.ligado .off{display:none}
+.pausa-video{position:absolute;left:12px;bottom:12px;z-index:3;width:36px;height:33px;display:grid;place-items:center;background:rgba(23,6,6,.78);color:var(--cream);border:1px solid var(--line-2);border-radius:4px;cursor:pointer;padding:0}
+.pausa-video svg{width:15px;height:15px;fill:currentColor}
+.pausa-video .i-play{display:none;margin-left:2px}
+.pausa-video.pausado .i-play{display:block}.pausa-video.pausado .i-pausa{display:none}
+.video-principal video{cursor:pointer}
 
 /* faixas inclinadas (igual às artes) */
 .faixas{position:relative;height:150px;z-index:3;pointer-events:none;overflow:hidden;background:var(--bg)}
@@ -463,6 +468,7 @@ const EVENTO = {
     <div class="video-principal reveal in" id="caixa-video">
       <video id="video-principal" muted loop playsinline preload="metadata"></video>
       <button type="button" class="ouvir" id="ouvir" hidden><span class="ouvir-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="ouvir-txt">Toque para ouvir</span></button>
+      <button type="button" class="pausa-video" id="pausa-video" aria-label="Pausar o vídeo"><svg class="i-pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
       <button type="button" class="som-video" id="som-video"><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
     </div>
     <div class="hero-copy reveal in">
@@ -798,23 +804,36 @@ const EVENTO = {
     var som = document.getElementById('som-video');
     var ouvir = document.getElementById('ouvir');
     var botao = document.getElementById('abrir-video');
+    var pausa = document.getElementById('pausa-video');
+    var pausadoPelaPessoa = false;
+    var txtOuvir = celular ? 'Toque para ouvir' : 'Clique para ouvir';
     var marcar = function(){
-      ouvir.hidden = !vc.muted && !vc.paused;
+      // botão do meio: "ouvir" quando roda sem som; "continuar" quando a pessoa pausou
+      ouvir.hidden = !vc.paused && !vc.muted;
+      ouvir.querySelector('.ouvir-txt').textContent = pausadoPelaPessoa ? 'Continuar' : txtOuvir;
       som.classList.toggle('ligado', !vc.muted);
       som.querySelector('span').textContent = vc.muted ? 'Ativar som' : 'Som ligado';
+      pausa.classList.toggle('pausado', vc.paused);
+      pausa.setAttribute('aria-label', vc.paused ? 'Continuar o vídeo' : 'Pausar o vídeo');
     };
     var tocar = function(){ var p = vc.play(); if (p && p.catch) p.catch(function(){ marcar(); }); return p; };
-    ouvir.querySelector('.ouvir-txt').textContent = celular ? 'Toque para ouvir' : 'Clique para ouvir';
     vc.poster = celular ? 'video-celular-capa.jpg' : 'video-completo-capa.jpg';
     vc.src = celular ? 'video-celular-completo.mp4' : 'video-completo.mp4';
     window.__videoFundo = vc; // a abertura espera o vídeo ficar pronto
 
     // com som, toca uma vez inteiro; depois volta a rodar sem som
-    var ligarSom = function(doComeco){ vc.muted = false; vc.loop = false; if (doComeco) vc.currentTime = 0; tocar(); marcar(); };
-    var desligarSom = function(){ vc.muted = true; vc.loop = true; if (vc.paused) tocar(); marcar(); };
-    vc.addEventListener('ended', desligarSom);
+    var ligarSom = function(doComeco){ pausadoPelaPessoa = false; vc.muted = false; vc.loop = false; if (doComeco) vc.currentTime = 0; tocar(); marcar(); };
+    var desligarSom = function(){ vc.muted = true; vc.loop = true; if (vc.paused && !pausadoPelaPessoa) tocar(); marcar(); };
+    var pausar = function(){ pausadoPelaPessoa = true; vc.pause(); marcar(); };
+    var continuar = function(){ pausadoPelaPessoa = false; tocar(); marcar(); };
+    vc.addEventListener('ended', function(){ pausadoPelaPessoa = false; desligarSom(); });
     ['play', 'pause', 'volumechange'].forEach(function(ev){ vc.addEventListener(ev, marcar); });
-    ouvir.addEventListener('click', function(){ ligarSom(true); });
+    // botão do meio
+    ouvir.addEventListener('click', function(){ if (pausadoPelaPessoa) continuar(); else ligarSom(true); });
+    // tocar no vídeo (com som ligado) pausa
+    vc.addEventListener('click', function(){ if (vc.paused) continuar(); else pausar(); });
+    // botão de pausa no canto
+    pausa.addEventListener('click', function(){ if (vc.paused) continuar(); else pausar(); });
     som.addEventListener('click', function(){ if (vc.muted) ligarSom(false); else desligarSom(); });
 
     // quando a pessoa desce pra ficha, o som desliga sozinho
