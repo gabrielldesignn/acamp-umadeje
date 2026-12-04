@@ -206,16 +206,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .alim-box{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line-2);border-radius:6px;background:var(--bg-2);transition:all .2s ease}
 .alim-nome{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:17px;color:var(--cream);line-height:1.2}
 .alim-nome small{font-weight:400;font-size:14px;color:var(--muted)}
-.alim-resta{flex:none;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--peach);border:1px solid rgba(255,221,180,.3);border-radius:4px;padding:6px 9px;white-space:nowrap}
+.alim-nome small b{font-weight:700;color:var(--peach)}
 .alim:hover .alim-box{border-color:rgba(255,221,180,.45)}
 .alim input:checked+.alim-box{background:var(--peach);border-color:var(--peach)}
-.alim input:checked+.alim-box .alim-nome,.alim input:checked+.alim-box .alim-nome small{color:var(--ink)}
-.alim input:checked+.alim-box .alim-resta{color:var(--ink);border-color:rgba(38,9,9,.35)}
+.alim input:checked+.alim-box .alim-nome,.alim input:checked+.alim-box .alim-nome small,.alim input:checked+.alim-box .alim-nome small b{color:var(--ink)}
 .alim input:focus-visible+.alim-box{box-shadow:0 0 0 4px rgba(255,221,180,.2)}
-.alim.acabou{cursor:not-allowed}
-.alim.acabou .alim-box{opacity:.45;border-style:dashed}
-.alim.acabou .alim-nome{text-decoration:line-through;text-decoration-thickness:1.5px}
-.alim.acabou .alim-resta{color:var(--muted);border-color:var(--line)}
 .alim-msg{margin:0;padding:16px;border:1px dashed var(--line-2);border-radius:6px;font-size:16px;color:var(--muted)}
 .alim-msg button{background:none;border:0;padding:0;margin-left:4px;font:inherit;font-weight:700;color:var(--peach);text-decoration:underline;cursor:pointer}
 .campo.invalido .alim-box{border-color:var(--erro)}
@@ -1079,8 +1074,8 @@ const ALIMENTOS_PADRAO = [
 
   function desenharAlimentos(){
     var antes = nomeDe(escolhaAtual());
+    // o que acabou some da lista; quanto falta de cada um fica só na planilha (aba Alimentos)
     var abertos = listaAlim.filter(function(it){ return it.vagas > 0; });
-    var fechados = listaAlim.filter(function(it){ return !(it.vagas > 0); });
     caixaAlim.innerHTML = '';
 
     if (!abertos.length) {
@@ -1092,18 +1087,15 @@ const ALIMENTOS_PADRAO = [
       return;
     }
 
-    abertos.concat(fechados).forEach(function(it){
-      var acabou = !(it.vagas > 0);
-      var label = document.createElement('label'); label.className = 'alim' + (acabou ? ' acabou' : '');
+    abertos.forEach(function(it){
+      var label = document.createElement('label'); label.className = 'alim';
       var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'alimento'; inp.value = rotuloAlim(it);
-      if (acabou) inp.disabled = true;
-      else if (antes && antes === it.nome) inp.checked = true;
+      if (antes && antes === it.nome) inp.checked = true;
       var box = document.createElement('span'); box.className = 'alim-box';
       var nome = document.createElement('span'); nome.className = 'alim-nome'; nome.textContent = it.nome;
-      var leva = document.createElement('small'); leva.textContent = 'Você leva ' + it.leva + ' ' + unidadeTxt(it.unidade, it.leva);
-      nome.appendChild(leva); box.appendChild(nome);
-      var resta = acabou ? 'Acabou' : (alimSemConta ? '' : 'Faltam ' + it.faltam);
-      if (resta) { var r = document.createElement('span'); r.className = 'alim-resta'; r.textContent = resta; box.appendChild(r); }
+      var leva = document.createElement('small'); leva.appendChild(document.createTextNode('Você leva '));
+      var qtd = document.createElement('b'); qtd.textContent = it.leva + ' ' + unidadeTxt(it.unidade, it.leva);
+      leva.appendChild(qtd); nome.appendChild(leva); box.appendChild(nome);
       label.appendChild(inp); label.appendChild(box);
       caixaAlim.appendChild(label);
     });
