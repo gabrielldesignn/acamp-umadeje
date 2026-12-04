@@ -263,6 +263,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .btn-sec:hover{border-color:var(--peach);color:var(--peach)}
 .sucesso{text-align:left}
 .sucesso[hidden]{display:none}
+.grupo{border:1px solid rgba(37,211,102,.45);background:rgba(37,211,102,.08);border-radius:var(--radius);padding:18px 20px 16px;margin:0 0 26px}
+.grupo p{color:var(--cream);font-size:17px;margin:0 0 14px;max-width:none}
+.btn-grupo{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#072b14;font-family:var(--display);font-size:21px;letter-spacing:.03em;text-transform:uppercase;line-height:1;text-decoration:none;border-radius:4px;padding:18px 20px 17px;transition:transform .25s ease,background .25s ease}
+.btn-grupo:hover{transform:translateY(-2px);background:#3be07a}
+.btn-grupo svg{width:24px;height:24px;flex:none}
+.grupo small{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
 .selo-ok{width:72px;height:72px;border-radius:50%;background:var(--peach);display:grid;place-items:center;margin-bottom:24px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .selo-ok svg{width:36px;height:36px;stroke:var(--ink)}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
@@ -293,6 +299,63 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .reveal{opacity:1;transform:none;transition:none}
   .trilho,.etapa.ativa,.selo-ok{animation:none}
 }
+
+
+/* ---------- seções de baixo: Caleb e TBT ---------- */
+.bloco{position:relative;padding:120px 0}
+.bloco p.texto{font-size:19px;color:var(--muted);max-width:520px;margin:0}
+.bloco .titulo-secao{position:relative;z-index:0}
+.acao-bloco{position:relative;z-index:2;margin-top:32px}
+.player{position:relative;z-index:1;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+.player video{display:block;width:100%;height:100%;object-fit:cover}
+.player-v{aspect-ratio:9/16}
+.player-h{aspect-ratio:16/9}
+.player .ouvir{flex-direction:row;gap:0}
+.player .ouvir-play{width:56px;height:56px;border-radius:4px 0 0 4px;box-shadow:none}
+.player .ouvir-play svg{width:22px;height:22px}
+.player .ouvir-txt{height:56px;display:flex;align-items:center;padding:0 18px;border-radius:0 4px 4px 0;background:rgba(23,6,6,.85)}
+.player .ouvir small{font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--peach);margin-left:10px}
+.player.tocando .ouvir{display:none}
+.player.tocando video{object-fit:contain}
+
+/* Caleb */
+.caleb{padding:140px 0}
+.caleb-grid{display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-areas:". video" "texto video" "acao video" ". video";grid-template-rows:1fr auto auto 1fr;column-gap:64px}
+.caleb-texto{grid-area:texto}.caleb-video{grid-area:video}.caleb-acao{grid-area:acao}
+.caleb-nome{font-size:clamp(64px,10vw,150px);line-height:.86;margin:0 0 28px}
+.caleb-nome .linha{display:block}
+
+/* TBT: seção bege */
+.tbt{background:var(--cream);color:var(--ink);padding:110px 0 120px}
+.tbt .eyebrow{color:var(--vermelho)}
+.tbt .titulo-secao{color:var(--ink)}
+.tbt p.texto{color:#5b3d34}
+.tbt .btn{background:var(--ink);color:var(--peach)}
+.tbt .btn:hover{background:var(--wine)}
+.tbt .player{box-shadow:0 24px 50px -30px rgba(38,9,9,.55)}
+.tbt-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:end;margin-bottom:48px}
+.tbt-cab .titulo-secao{margin:0}
+.tbt-video{width:100%}
+.fotos{margin-top:96px}
+.fotos-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.fotos-topo h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;margin:0;color:var(--ink)}
+.setas{display:flex;gap:8px}
+.setas button{width:52px;height:52px;display:grid;place-items:center;background:transparent;border:1.5px solid rgba(38,9,9,.35);border-radius:4px;color:var(--ink);cursor:pointer;padding:0;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.setas button:hover{background:var(--ink);border-color:var(--ink);color:var(--peach)}
+.setas svg{width:22px;height:22px}
+.fotos-trilho{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fotos-trilho.arrastando{cursor:grabbing}
+.fotos-faixa{display:flex;gap:14px;width:max-content;will-change:transform}
+.fotos-faixa figure{flex:none;margin:0;height:460px;border-radius:6px;overflow:hidden;background:#e8d5bd}
+.fotos-faixa img{height:100%;width:auto;max-width:none;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.fotos .acao-bloco{margin-top:40px}
+
+/* botão que acompanha a tela */
+.flutua{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;background:var(--peach);color:var(--ink);font-family:var(--display);font-size:19px;letter-spacing:.03em;text-transform:uppercase;line-height:1;text-decoration:none;border-radius:4px;padding:16px 20px 15px;box-shadow:0 18px 40px -12px rgba(0,0,0,.75);transition:opacity .3s ease,transform .3s ease,background .3s ease,color .3s ease}
+.flutua svg{width:18px;height:18px}
+.flutua.no-bege{background:var(--ink);color:var(--peach);box-shadow:0 18px 40px -14px rgba(38,9,9,.6)}
+.flutua.fora{opacity:0;transform:translateY(16px);pointer-events:none}
+.print .flutua{display:none}
 
 /* ---------- tablet ---------- */
 @media (max-width:1080px){
@@ -397,6 +460,34 @@ html.carregando .hero-copy,html.carregando .video-principal{opacity:0;transform:
   .preload,.preload.saindo{transition:opacity .4s ease}
   .preload.saindo{transform:none;opacity:0}
 }
+
+@media (max-width:1080px){
+  .caleb-grid{grid-template-columns:minmax(0,1fr) 320px;column-gap:48px}
+  .tbt-cab{grid-template-columns:1fr;row-gap:20px}
+}
+@media (max-width:768px){
+  .bloco,.caleb{padding:72px 0}
+  .tbt{padding:64px 0 72px}
+  .bloco p.texto{font-size:17px}
+  .acao-bloco{margin-top:24px}
+  .caleb-grid{grid-template-columns:1fr;grid-template-areas:"texto" "video" "acao";grid-template-rows:auto}
+  .caleb-texto{margin-bottom:24px}
+  .caleb-nome{font-size:clamp(54px,16vw,76px);margin-bottom:18px}
+  .caleb-video{width:100%}
+  .player .ouvir-play{width:46px;height:46px}.player .ouvir-play svg{width:18px;height:18px}
+  .player .ouvir-txt{height:46px;font-size:16px;padding:0 14px}
+  .bloco .btn{width:100%;font-size:18px;padding:19px 16px 18px;gap:10px}
+  .rodape{padding-bottom:104px}
+  .tbt-cab{margin-bottom:28px}
+  .tbt-video{width:calc(100% + 40px);margin:0 -20px;border-radius:0}
+  .fotos{margin-top:56px}
+  .fotos-topo{margin-bottom:18px}
+  .fotos-topo h3{font-size:28px}
+  .fotos-faixa{gap:10px}
+  .fotos-faixa figure{height:280px}
+  .setas button{width:44px;height:44px}.setas svg{width:20px;height:20px}
+  .flutua{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));font-size:17px;padding:14px 16px 13px}
+}
 </style>
 </head>
 <body>
@@ -473,6 +564,7 @@ const EVENTO = {
   valor: 'R$\u00a0150 + 1\u00a0kg de alimento',
   preco: 'R$\u00a0150', // só o dinheiro, para as frases
   prazo: '17 de janeiro', // até quando pagar e entregar o alimento
+  grupoWhats: 'https://chat.whatsapp.com/ETI9Zoka9zy9uaKKwViijA', // grupo do ACAMP: abre sozinho 3 s depois da inscrição
   whatsappEquipe: '',  // número da equipe com DDI e DDD, só números. ex.: '5586999999999'
   enderecoPlanilha: 'https://script.google.com/macros/s/AKfycbzD_4m2iBenA1nNhPb3p_Vf2Oerah05s0sxSINghSCjfgcgH4REfvi8BAbkCEErXj0x/exec' // liga a página à planilha
 };
@@ -786,6 +878,11 @@ const ALIMENTOS_PADRAO = [
         <div class="sucesso" id="sucesso" hidden>
           <div class="selo-ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h2>Inscrição recebida!</h2>
+          <div class="grupo" id="grupo" hidden>
+            <p><b>Falta só uma coisa:</b> entre no grupo do WhatsApp pra não perder nada e ficar por dentro de tudo do&nbsp;ACAMP.</p>
+            <a class="btn-grupo" id="grupo-link" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg><span>Entrar no grupo do ACAMP</span></a>
+            <small id="grupo-conta" aria-live="polite"></small>
+          </div>
           <p id="sucesso-texto">Agora falta garantir a sua vaga:</p>
           <ol class="proximo">
             <li><b>01</b><span>A equipe chama você no WhatsApp <span id="sucesso-fone"></span> pra combinar o pagamento dos <span data-campo="preco"></span>.</span></li>
@@ -799,6 +896,94 @@ const ALIMENTOS_PADRAO = [
 
   </div>
 </section>
+
+
+<section class="bloco caleb" id="preletor">
+  <div class="container caleb-grid">
+    <div class="caleb-texto reveal">
+      <p class="eyebrow">Preletor confirmado</p>
+      <h2 class="titulo-secao caleb-nome"><span class="linha">Kallebi</span><span class="linha"><span class="ano" data-txt="Monteiro">Monteiro</span></span></h2>
+      <p class="texto">O primeiro preletor já confirmado no ACAMP&nbsp;2027.</p>
+    </div>
+    <div class="player player-v caleb-video reveal" data-player>
+      <video preload="none" playsinline poster="caleb/capa.jpg" src="caleb/caleb.mp4"></video>
+      <button type="button" class="ouvir"><span class="ouvir-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="ouvir-txt">Ver a pregação</span></button>
+    </div>
+    <div class="acao-bloco caleb-acao reveal"><a class="btn" href="#inscricao">Garantir minha vaga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="bloco tbt" id="tbt">
+  <div class="container">
+    <div class="tbt-cab reveal">
+      <div>
+        <p class="eyebrow">#TBT</p>
+        <h2 class="titulo-secao">Relembre o último ACAMP em&nbsp;Concórdia</h2>
+      </div>
+      <p class="texto">Teve bandeira de time, grito de guerra, gente se jogando na lona e aquele que jurou que não ia participar de nada… e foi o primeiro a se sujar. E teve culto que ninguém&nbsp;esqueceu.</p>
+    </div>
+    <div class="player player-h tbt-video reveal" data-player>
+      <video preload="none" playsinline poster="tbt/gincana-capa.jpg" src="tbt/gincana.mp4"></video>
+      <button type="button" class="ouvir"><span class="ouvir-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="ouvir-txt">Assistir a gincana<small>2:37</small></span></button>
+    </div>
+    <div class="acao-bloco reveal"><a class="btn" href="#inscricao">Bora pra próxima gincana <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+
+  <div class="fotos">
+    <div class="container fotos-topo reveal">
+      <h3>Mais lembranças</h3>
+      <div class="setas">
+        <button type="button" data-seta="-1" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-seta="1" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="fotos-trilho" id="fotos-trilho">
+      <div class="fotos-faixa">
+        <figure><img src="tbt/foto-01.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-02.jpg" width="600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-03.jpg" width="1350" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-04.jpg" width="1350" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-05.jpg" width="600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-06.jpg" width="1350" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-07.jpg" width="600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-08.jpg" width="1350" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-09.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-10.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-11.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-12.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-13.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-14.jpg" width="600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-15.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-16.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-17.jpg" width="506" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-18.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure><img src="tbt/foto-19.jpg" width="600" height="900" loading="lazy" decoding="async" alt="Foto do último ACAMP em Concórdia"></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-01.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-02.jpg" width="600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-03.jpg" width="1350" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-04.jpg" width="1350" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-05.jpg" width="600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-06.jpg" width="1350" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-07.jpg" width="600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-08.jpg" width="1350" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-09.jpg" width="506" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-10.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-11.jpg" width="506" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-12.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-13.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-14.jpg" width="600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-15.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-16.jpg" width="506" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-17.jpg" width="506" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-18.jpg" width="1600" height="900" loading="lazy" decoding="async" alt=""></figure>
+        <figure aria-hidden="true"><img src="tbt/foto-19.jpg" width="600" height="900" loading="lazy" decoding="async" alt=""></figure>
+      </div>
+    </div>
+    <div class="container acao-bloco reveal"><a class="btn" href="#inscricao">Quero estar no próximo TBT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<a class="flutua fora" id="flutua" href="#inscricao">Inscreva-se <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
 <footer class="rodape">
   <div class="container">
@@ -1329,7 +1514,7 @@ const ALIMENTOS_PADRAO = [
   var pendente = null;
   function enviar(){
     var dados = coletar();
-    if (dados.site) { mostrarSucesso(dados); return; } // robô
+    if (dados.site) { mostrarSucesso(dados, false); return; } // robô
     delete dados.site;
     dados.codigo = (pendente && pendente.nome === dados.nome) ? pendente.codigo : novoCodigo();
     dados.enviado_em = new Date().toISOString();
@@ -1347,7 +1532,7 @@ const ALIMENTOS_PADRAO = [
       pendente = null;
       if (j && j.alimento) dados.alimento = j.alimento;
       alimEm = 0; // a conta mudou: a próxima ficha busca de novo
-      mostrarSucesso(dados);
+      mostrarSucesso(dados, true);
     }).catch(function(err){
       if (err && err.esgotado) {
         // não entrou na planilha: volta pra escolha com a lista nova
@@ -1385,9 +1570,27 @@ const ALIMENTOS_PADRAO = [
     return linhas.join('\n');
   }
 
-  function mostrarSucesso(d){
+  var timerGrupo = null;
+  function mostrarSucesso(d, irProGrupo){
     document.getElementById('area-form').hidden = true;
     document.getElementById('sucesso').hidden = false;
+    // grupo do WhatsApp: botão + abre sozinho em 3 s
+    var grupo = document.getElementById('grupo'), conta = document.getElementById('grupo-conta');
+    clearInterval(timerGrupo); conta.textContent = '';
+    if (EVENTO.grupoWhats) {
+      grupo.hidden = false;
+      document.getElementById('grupo-link').href = EVENTO.grupoWhats;
+      if (irProGrupo) {
+        var falta = 3;
+        conta.textContent = 'Abrindo o grupo em ' + falta + '…';
+        timerGrupo = setInterval(function(){
+          falta--;
+          if (falta > 0) { conta.textContent = 'Abrindo o grupo em ' + falta + '…'; return; }
+          clearInterval(timerGrupo); conta.textContent = 'Abrindo o grupo…';
+          window.location.href = EVENTO.grupoWhats;
+        }, 1000);
+      }
+    }
     var primeiro = (d.nome || '').split(' ')[0];
     document.getElementById('sucesso-texto').textContent = (primeiro ? primeiro + ', agora' : 'Agora') + ' falta garantir a sua vaga:';
     document.getElementById('sucesso-fone').textContent = d.whatsapp || '';
@@ -1397,6 +1600,7 @@ const ALIMENTOS_PADRAO = [
     window.scrollTo({ top: topo, behavior: 'smooth' });
   }
   document.getElementById('outra').addEventListener('click', function(){
+    clearInterval(timerGrupo);
     form.reset();
     form.querySelectorAll('.qual').forEach(function(q){ q.hidden = true; });
     form.querySelectorAll('.campo').forEach(limparErro);
@@ -1421,6 +1625,113 @@ const ALIMENTOS_PADRAO = [
   irPara(1, false);
   if (guarda.ler(CHAVE_RASCUNHO, null)) carregarAlimentos(false); // voltou com a ficha pela metade
   reenviarFila();
+})();
+</script>
+
+<script>
+/* vídeos do Caleb e da gincana, fotos e o botão que acompanha a tela */
+(function(){
+  'use strict';
+  var players = [].slice.call(document.querySelectorAll('[data-player]'));
+  players.forEach(function(pl){
+    var v = pl.querySelector('video'), b = pl.querySelector('.ouvir');
+    b.addEventListener('click', function(){
+      players.forEach(function(o){ if (o !== pl) { var ov = o.querySelector('video'); if (!ov.paused) ov.pause(); } });
+      var topo = document.getElementById('video-principal'); if (topo && !topo.muted && !topo.paused) topo.pause();
+      pl.classList.add('tocando'); v.controls = true; v.play();
+    });
+  });
+
+
+
+  /* fotos: passam sozinhas sem parar; dá pra arrastar (mouse e dedo) e usar as setas */
+  (function(){
+    var trilho = document.getElementById('fotos-trilho');
+    if (!trilho) return;
+    var faixa = trilho.querySelector('.fotos-faixa');
+    var figs = faixa.children, metade = figs.length / 2;
+    var parado = document.documentElement.classList.contains('print');
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var x = 0, volta = 0, vel = 28; // px por segundo
+    var arrastando = false, inicioX = 0, inicioPos = 0, movido = 0;
+    var animando = null, mouseEm = false, visivel = true, antes = 0, pausaAte = 0;
+
+    function medir(){ volta = figs[metade].offsetLeft - figs[0].offsetLeft; }
+    function encaixar(){ if (!volta) return; while (x <= -volta) x += volta; while (x > 0) x -= volta; }
+    function desenhar(){ faixa.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+    medir(); window.addEventListener('resize', medir);
+    if (parado) return;
+
+    function quadro(t){
+      var dt = antes ? Math.min((t - antes) / 1000, .05) : 0; antes = t;
+      if (animando) {
+        var k = Math.min(Math.max((performance.now() - animando.t0) / 520, 0), 1), e = 1 - Math.pow(1 - k, 3);
+        x = animando.de + (animando.para - animando.de) * e;
+        if (k >= 1) animando = null;
+      } else if (!arrastando && !mouseEm && !calmo && visivel && performance.now() > pausaAte) {
+        x -= vel * dt;
+      }
+      encaixar(); desenhar();
+      requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }).observe(trilho);
+    // com o mouse em cima, para (no celular o toque não conta como "em cima")
+    trilho.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') mouseEm = true; });
+    trilho.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') mouseEm = false; });
+
+    trilho.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      arrastando = true; animando = null; movido = 0;
+      inicioX = e.clientX; inicioPos = x;
+      trilho.classList.add('arrastando');
+      try { trilho.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    trilho.addEventListener('pointermove', function(e){
+      if (!arrastando) return;
+      var d = e.clientX - inicioX; movido = Math.max(movido, Math.abs(d));
+      x = inicioPos + d;
+    });
+    function soltar(){
+      if (!arrastando) return;
+      arrastando = false; trilho.classList.remove('arrastando');
+      pausaAte = performance.now() + 2500; // espera um pouco antes de voltar a andar sozinha
+    }
+    trilho.addEventListener('pointerup', soltar);
+    trilho.addEventListener('pointercancel', soltar);
+    trilho.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+    document.querySelectorAll('[data-seta]').forEach(function(bt){
+      bt.addEventListener('click', function(){
+        var passo = Math.max(trilho.clientWidth * .6, 280) * Number(bt.dataset.seta);
+        animando = { de: x, para: x - passo, t0: performance.now() };
+        pausaAte = performance.now() + 3000;
+      });
+    });
+  })();
+
+  // some no topo (lá já tem o botão grande), enquanto a ficha está na tela e quando um botão das seções aparece
+  var flutua = document.getElementById('flutua');
+  var alvos = [document.querySelector('.hero .acao'), document.querySelector('.cartao')];
+  // no celular os botões das seções ocupam a largura toda: o fixo some pra não ficar por cima deles
+  if (window.matchMedia('(max-width:768px)').matches) alvos = alvos.concat([].slice.call(document.querySelectorAll('.bloco .btn')));
+  alvos = alvos.filter(Boolean);
+  if ('IntersectionObserver' in window && alvos.length) {
+    var vendo = new Map();
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vendo.set(e.target, e.isIntersecting); });
+      var algum = false; vendo.forEach(function(x){ if (x) algum = true; });
+      flutua.classList.toggle('fora', algum);
+    }, { threshold: 0 });
+    alvos.forEach(function(el){ obs.observe(el); });
+    // em cima da seção bege o botão fica escuro (só conta a faixa de baixo da tela, onde ele está)
+    var bege = document.querySelector('.tbt');
+    if (bege) new IntersectionObserver(function(es){ flutua.classList.toggle('no-bege', es[0].isIntersecting); },
+      { rootMargin: '-88% 0px 0px 0px' }).observe(bege);
+  } else {
+    flutua.classList.remove('fora');
+  }
 })();
 </script>
 </body>
