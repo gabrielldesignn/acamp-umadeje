@@ -1141,7 +1141,6 @@ const ALIMENTOS_PADRAO = [
     if (n === 1) {
       var nome = valor('nome');
       if (!nome) falhou(form.nome, 'Escreva seu nome.');
-      else if (nome.split(/\s+/).length < 2) falhou(form.nome, 'Escreva nome e sobrenome.');
       var i = idade();
       if (i === null) falhou(form.idade, 'Escreva sua idade.');
       else if (i < 1 || i > 99) falhou(form.idade, 'Confira a idade.');
